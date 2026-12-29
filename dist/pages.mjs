@@ -1,0 +1,165 @@
+import { labels } from './checks.mjs'
+const external = (href, text) =>
+  '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'
+export const guides = [
+  [
+    'Ticket scams',
+    'Check resale offers before you pay.',
+    [
+      'Find the event through the venue or artist’s website. Check the date and whether transfers are allowed.',
+      'Confirm tickets in your own ticketing account. Screenshots can be reused, and rotating barcodes such as SafeTix can change.',
+      'Avoid pressure to pay off-platform or use gift cards. Read the buyer protection terms before committing.',
+      'Keep barcodes, order numbers and wallet links out of public posts.',
+    ],
+  ],
+  [
+    'AI impersonation',
+    'Spot fake voices and videos.',
+    [
+      'Look for the original announcement on the artist’s official channels. A familiar face or voice does not establish who posted it.',
+      'Check for cuts around the offer, changes in room noise and words that do not match mouth movements. Compression can cause similar artifacts.',
+      'If a clip asks for money or login details, verify it separately. Even genuine footage can be paired with a fraudulent caption or link.',
+      'Avoid spreading harmful media. Report the post directly on its platform.',
+    ],
+  ],
+  [
+    'Fake merch',
+    'Recognize copycat stores.',
+    [
+      'Start at ' +
+        external('https://www.taylorswift.com/', 'the artist’s website') +
+        ' or ' +
+        external('https://store.taylorswift.com/', 'the US store') +
+        '. Regional storefronts can have different addresses.',
+      'Compare the domain, price and return policy. A padlock alone only indicates an encrypted connection.',
+      'Be wary of free items that require payment details for shipping. Check for recurring fees and read independent reviews.',
+    ],
+  ],
+  [
+    'Giveaway scams',
+    'Check the source of a prize.',
+    [
+      'Check whether you entered a contest and read its published rules. Check the organizer’s own site in a fresh browser tab.',
+      'Do not send gift card numbers or account codes to collect a prize. Report unexpected messages in the app.',
+    ],
+  ],
+  [
+    'Suspicious links',
+    'Understand where a link goes.',
+    [
+      'Read the domain before the first single slash after https://. In taylorswift.com.example the destination is under .example.',
+      'Shorteners can hide destinations. Search for the event or store independently instead of following a link.',
+      'Never paste sign-in links, ticket tokens or private reset links into a public post.',
+    ],
+  ],
+  [
+    'After a scam',
+    'Protect accounts and save evidence.',
+    [
+      'If you paid, contact your bank or payment service immediately through a trusted number or app. Ask what options are available.',
+      'If you shared your password, change it on the real service and anywhere it was reused. End unknown sessions and turn on multi-factor authentication.',
+      'Save receipts and the message URL privately. Report the account on the platform. Be skeptical of paid recovery offers.',
+    ],
+  ],
+]
+export function pages(page, totals, icon) {
+  const btn = (id, t, i) =>
+    '<button type="button" class="choice" data-page="' +
+    id +
+    '">' +
+    icon(i) +
+    '<span>' +
+    t +
+    '</span>' +
+    icon('chevron-right') +
+    '</button>'
+  const all = btn('guides', 'All safety guides', 'book-open')
+  if (/^guide\d$/.test(page)) {
+    const [title, desc, steps] = guides[Number(page.slice(-1))]
+    return [
+      title,
+      '<p>' +
+        desc +
+        '</p><ol>' +
+        steps.map((s) => '<li>' + s + '</li>').join('') +
+        '</ol>' +
+        btn('report', 'Report a scam', 'flag') +
+        all,
+    ]
+  }
+  if (page === 'guides')
+    return [
+      'Safety guides',
+      guides
+        .map(([title], i) =>
+          btn(
+            'guide' + i,
+            title,
+            ['ticket', 'audio-lines', 'shopping-bag', 'sparkles', 'link', 'shield-check'][i],
+          ),
+        )
+        .join(''),
+    ]
+  if (page === 'report')
+    return [
+      'Report a scam',
+      `<p>If you paid or shared a password, secure your account and contact your payment provider first.</p>
+ <h3>1. Save the details privately</h3><p>Keep the post URL, seller handle, date, receipts and messages. Hide ticket barcodes, payment details and personal data in screenshots. Avoid downloading or resending abusive content.</p>
+ <h3>2. Report it on the platform</h3><p>Use the post or profile menu and choose Report. Select scam, fraud or impersonation as appropriate. Contact the original ticket seller through its own help center for ticket issues.</p>
+ <h3>3. Choose a reporting channel</h3><p>Use your country’s consumer protection or cybercrime service. For US fraud reports, visit ${external('https://reportfraud.ftc.gov/', 'ReportFraud.ftc.gov')}. For a suspected phishing page, use ${external('https://safebrowsing.google.com/safebrowsing/report_phish/', 'Google Safe Browsing')}.</p>
+ <p class="fine">External sites have their own privacy policies. Project 13 does not submit a report or send your scan data.</p>` +
+        btn('guide5', 'After a scam', 'shield-check'),
+    ]
+  if (page === 'stats') {
+    const n = totals.reduce((s, [v]) => s + v, 0),
+      hits = totals.reduce((s, [, v]) => s + v, 0)
+    return [
+      'Scan stats',
+      `<p>On this browser only · ${n} completed · ${hits} with warnings</p><h3>Scans by type</h3>` +
+        totals
+          .map(
+            ([count, flag], i) =>
+              '<div class="statsrow"><span>' +
+              labels[i] +
+              '</span><div class="track"><div style="width:' +
+              (100 * count) / Math.max(n, 1) +
+              '%"></div></div><b>' +
+              count +
+              '</b><small>' +
+              flag +
+              ' flagged</small></div>',
+          )
+          .join('') +
+        '<p class="fine">Warnings are review prompts, not confirmed fraud. Examples and failed scans are excluded. Only counts are kept. Restricted browser storage may reset them on reload.</p>' +
+        (n
+          ? '<div class="actions"><button class="outline" id="erase">' +
+            icon('trash-2') +
+            'Reset stats</button></div>'
+          : ''),
+    ]
+  }
+  if (page === 'privacy')
+    return [
+      'Privacy',
+      `<p>The scanner processes your inputs in this browser. It never opens a submitted link or uploads a file for analysis.</p>
+ <h3>What stays here</h3><p>Only scan and warning counts by category go into local storage. Files, URLs, messages, scores and filenames are excluded. You can reset counts in Scan stats. Saved text reports may include a domain and are yours to manage.</p>
+ <h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
+        btn('stats', 'Scan stats', 'activity'),
+    ]
+  if (page === 'method')
+    return [
+      'How it works',
+      `<h3>Links, tickets and merch</h3><p>We parse web addresses, compare a short list of domains and look for misleading names, embedded credentials, hidden destinations and suspicious English sales language. These are rules. We do not query a reputation database, inspect a live shop or validate barcodes.</p>
+ <h3>Images and videos</h3><p>${external('https://huggingface.co/prithivMLmods/Deepfake-Detection-Exp-02-22-ONNX', 'Deepfake Detection Exp 02-22')} (quantized ViT) checks a 224 × 224 image or five video frames at 10%, 30%, 50%, 70% and 90%. Faces are not isolated. A clear portrait works best.</p>
+ <h3>Audio</h3><p>${external('https://github.com/clovaai/aasist', 'AASIST')} checks up to three 4.04-second speech segments at 16 kHz for spoofing patterns. It does not identify a person. Singing, noisy clips and newer synthesis techniques may produce misleading results.</p>
+ <h3>Reading the score</h3><p>Scores are the synthetic-class softmax output. Any sample at or above 0.80 prompts review. A maximum over 0.20 but below 0.80 is inconclusive. Other results can still be fake. These experimental cutoffs are not calibrated probabilities.</p><p>We tested model execution, not accuracy on real fan submissions. Both false positives and missed fakes are possible. Verify with independent sources.</p>
+ <h3>Local self-test</h3><p>Run all six checks using sample offers, a test tone and color patterns. This checks execution only and downloads up to 102 MB.</p><button class="choice" id="diagnose">Run self-test</button><p id="diagnostic" class="fine" role="status" style="white-space:pre-line"></p><p class="fine">${external('licenses.txt', 'Model and software licenses')}</p>`,
+    ]
+  return [
+    'About Project 13',
+    `<p>Project 13 is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Built in Kazakhstan · Experimental release 1.1</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
+      btn('method', 'How it works', 'scan-line') +
+      btn('privacy', 'Privacy', 'lock-keyhole') +
+      all,
+  ]
+}

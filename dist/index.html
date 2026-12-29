@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f6ef" />
+    <meta
+      name="description"
+      content="An independent safety toolkit for Swifties. Check suspicious links, ticket offers, stores and media privately in your browser."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: 'self'; worker-src 'self' blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Project 13 — AI Guardian</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="preload" as="image" href="crowd.webp" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" aria-label="Project 13 home" href="#scanner"
+          ><img src="logo.svg" alt="" />Project <span>13</span></a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#scanner" class="active">Scanner</a>
+          <a href="#guides">Safety guides</a>
+          <button data-page="stats">Scan stats</button>
+          <button data-page="about">About</button>
+        </nav>
+        <button class="outline report" data-page="report"><i data-icon="flag"></i>Report a scam</button>
+        <button
+          id="menu"
+          class="bare"
+          aria-label="Toggle navigation"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <i data-icon="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main id="scanner">
+      <div class="wrap">
+        <section class="hero">
+          <div class="headline">
+            <h1>
+              Fan safety,<br /><em
+                >in your
+                <span
+                  >hands.<svg viewBox="0 0 284 23" aria-hidden="true">
+                    <path d="M3 17Q55 -1 175 3Q227 4 281 14Q285 18 274 18Q171 5 67 14L10 22Q0 23 3 17" />
+                    <path d="M58 18Q150 5 260 17Q194 11 58 21Z" /></svg></span
+              ></em>
+            </h1>
+            <p>
+              A free tool for Swifties to spot suspicious links, fake tickets, merch scams and AI
+              impersonation.
+            </p>
+          </div>
+          <img
+            class="collage"
+            src="crowd.webp"
+            alt="A concert fan making a heart with their hands, wearing friendship bracelets."
+          />
+        </section>
+        <section class="scanner" aria-label="Scanner">
+          <div class="modes" role="group" aria-label="Scan type"></div>
+          <form id="panel" novalidate></form>
+          <div id="notice" role="status"></div>
+          <section id="output" aria-label="Scan result" tabindex="-1" hidden></section>
+        </section>
+        <section id="guides">
+          <div class="section-title">
+            <h2>Safety guides</h2>
+            <button class="bare text" data-page="guides">View all guides</button>
+          </div>
+          <div class="cards"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>Project 13</strong> · AI Guardian
+          <p>Independent fan project. Unaffiliated with Taylor Swift or her team.</p>
+        </div>
+        <div class="footlinks">
+          <button data-page="privacy">Privacy</button><button data-page="method">How it works</button
+          ><button data-page="about">About</button>
+        </div>
+      </div>
+    </footer>
+    <dialog aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <h2 id="modalTitle"></h2>
+        <button class="bare" id="close" aria-label="Close"><i data-icon="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <noscript>Enable JavaScript to use the local scanner.</noscript>
+  </body>
+</html>
