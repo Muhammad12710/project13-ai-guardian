@@ -1,4 +1,10 @@
-# Project 13 · AI Guardian 2.0
+# Swiftie Check · Public beta 3.0
+
+[Open Swiftie Check](https://swiftie-check.profoundpineapple64.chatgpt.site/) · [Try The 13 test](https://swiftie-check.profoundpineapple64.chatgpt.site/#quiz) · [Recovery plan](https://swiftie-check.profoundpineapple64.chatgpt.site/#help) · [Launch kit](docs/LAUNCH.md)
+
+The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm test` to build and test it. Only release/dist belongs on public static hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
+
+## Project 13 · Private edition 2.0
 
 **Fan safety, in your hands.** A free browser tool for Swifties who want a second look at a ticket offer, a merch store or a video that sounds too good to be true.
 
