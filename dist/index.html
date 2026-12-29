@@ -17,6 +17,8 @@
     <link rel="icon" href="logo.svg" />
     <link rel="preload" as="image" href="crowd.webp" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="monitor.css" />
+    <script type="module" src="monitor.mjs"></script>
     <script type="module" src="app.mjs"></script>
   </head>
   <body>
@@ -27,6 +29,7 @@
         >
         <nav id="nav" aria-label="Main">
           <a href="#scanner" class="active">Scanner</a>
+          <a href="#monitor">Threat dashboard</a>
           <a href="#guides">Safety guides</a>
           <button data-page="stats">Scan stats</button>
           <button data-page="about">About</button>
@@ -82,6 +85,7 @@
         </section>
       </div>
     </main>
+    <main id="monitor" class="wrap" hidden></main>
     <footer>
       <div class="wrap foot">
         <div>

@@ -1,10 +1,16 @@
-# Project 13 · AI Guardian
+# Project 13 · AI Guardian 2.0
 
 **Fan safety, in your hands.** A free browser tool for Swifties who want a second look at a ticket offer, a merch store or a video that sounds too good to be true.
 
-[How the scanner works](docs/METHODS.md) · [Run and test](docs/DEVELOPMENT.md) · [Privacy and reporting](docs/PRIVACY.md)
+[Threat dashboard](docs/MONITOR.md) · [How the scanner works](docs/METHODS.md) · [Run and test](docs/DEVELOPMENT.md) · [Privacy and reporting](docs/PRIVACY.md)
 
 <p align="center"><img src="dist/crowd.webp" width="520" alt="Two hands wearing friendship bracelets form a heart above a concert crowd"></p>
+
+## Threat dashboard
+
+The private monitor keeps a reading list of public reporting about ticket fraud, merch scams, phishing and AI impersonation. It checks four Google News searches, Snopes, FactCheck.org and the OpenPhish Community feed. A server process refreshes the digest independently of the browser. Open **Threat dashboard** to see which feeds responded, filter the review queue, inspect the reason behind a match and export a filtered JSON list.
+
+**A headline is a lead, not a confirmed incident.** The monitor checks headlines and listed domain strings. It never visits a flagged domain, downloads social media clips, identifies individuals or files complaints. The six on-device checks remain separate. See [what runs and what gets stored](docs/MONITOR.md).
 
 ## Why Project 13 exists
 
@@ -38,15 +44,15 @@ Use **Safety guides** for practical advice on resale, impersonation, fake stores
 
 ## Quick start
 
-From the repository root, run this command with Python 3 installed.
+From the repository root, use Node.js 20 or newer.
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1 --directory dist
+npm start
 ```
 
-On Windows, use `py -3` in place of `python` if needed. On macOS or Linux, use `python3` if that is your Python 3 command. Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a modern browser. Stop the server with Ctrl+C.
+Open [the dashboard](http://127.0.0.1:8000/#monitor) or [the scanner](http://127.0.0.1:8000/). Keep the Node process running for hourly collection, even if you close the browser. Press Ctrl+C to stop. The local digest is stored in the ignored `.monitor/` directory.
 
-The repository includes the model weights, fonts and runtime. There is no build step, API key or package installation. Opening the HTML directly from disk may prevent the browser from loading modules and workers.
+No package installation or API keys are required. The dashboard needs a network connection for feed updates. The manual checks use bundled models, fonts and scripts. A static file server can serve the manual scanner only.
 
 ## How results work
 
@@ -54,7 +60,7 @@ The repository includes the model weights, fonts and runtime. There is no build 
 
 **Media** uses two pretrained models running in a Web Worker through ONNX Runtime Web. The image classifier also evaluates individual video frames. AASIST checks spoken audio. The strongest sampled signal determines the result. A model score of 0.90 does **not** mean there is a 90% chance of fraud.
 
-**Experimental release 1.1.** The included tests check execution, rule behavior and model integrity. Accuracy on real fan submissions has not been measured. Authentic media can trigger a warning, and edited media can pass undetected. See [sampling, thresholds and limitations](docs/METHODS.md).
+**Experimental release 2.0.** The included tests check execution, rule behavior and model integrity. Accuracy on real fan submissions has not been measured. Authentic media can trigger a warning, and edited media can pass undetected. See [sampling, thresholds and limitations](docs/METHODS.md).
 
 ## What stays private
 

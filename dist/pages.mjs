@@ -142,8 +142,8 @@ export function pages(page, totals, icon) {
     return [
       'Privacy',
       `<p>The scanner processes your inputs in this browser. It never opens a submitted link or uploads a file for analysis.</p>
- <h3>What stays here</h3><p>Only scan and warning counts by category go into local storage. Files, URLs, messages, scores and filenames are excluded. You can reset counts in Scan stats. Saved text reports may include a domain and are yours to manage.</p>
- <h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
+ <h3>What stays here</h3><p>Scan counts and your dashboard review choices stay in this browser. Files, URLs, messages, scores and filenames are excluded. You can reset counts in Scan stats. Saved text reports may include a domain and are yours to manage.</p>
+ <h3>Threat dashboard</h3><p>The server refreshes fixed public feeds and stores a shared digest of headline metadata and masked domain matches. Your manual scans are never sent to that digest. Open a report only if you trust the publisher.</p><h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
         btn('stats', 'Scan stats', 'activity'),
     ]
   if (page === 'method')
@@ -157,7 +157,7 @@ export function pages(page, totals, icon) {
     ]
   return [
     'About Project 13',
-    `<p>Project 13 is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Built in Kazakhstan · Experimental release 1.1</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
+    `<p>Project 13 is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Built in Kazakhstan · Experimental release 2.0</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
       btn('method', 'How it works', 'scan-line') +
       btn('privacy', 'Privacy', 'lock-keyhole') +
       all,

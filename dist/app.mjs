@@ -295,6 +295,7 @@ document.addEventListener('click', (e) => {
   }
   if (btn.matches('a[href="#scanner"]')) {
     e.preventDefault()
+    if(location.hash!=="#scanner")location.hash="scanner"
     window.scrollTo(0, 0)
   }
 })
@@ -304,6 +305,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('drop', (e) => e.preventDefault())
 document.addEventListener('dragover', (e) => e.preventDefault())
 function highlight() {
+  if(location.hash==="#monitor")return
   let below = $('#guides').getBoundingClientRect().top < innerHeight * 0.55 && scrollY > 80
   document
     .querySelectorAll('nav a')

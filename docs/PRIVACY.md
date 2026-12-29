@@ -2,6 +2,10 @@
 
 [Project overview](../README.md) · [How checks work](METHODS.md)
 
+## Monitoring is separate from manual checks
+
+The monitor server reads fixed public feeds and keeps a shared digest of public headline metadata, feed health and masked domain matches. Local installations store this digest in `.monitor/monitor-v2.json`. Manual scans do not enter this file. Review choices are stored in the browser under `p13:review`. Clear site storage to remove them. Downloaded review lists contain the filtered reports and review marks.
+
 ## Before you check an offer
 
 Copy only the text relevant to the offer. Remove names, addresses, contact details, order numbers, ticket barcodes and payment information. Avoid sharing private invitation links, sign-in URLs or password reset links. A stranger who sees those links may be able to use them.

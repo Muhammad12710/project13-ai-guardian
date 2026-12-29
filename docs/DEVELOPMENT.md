@@ -4,15 +4,15 @@
 
 ## Run from a clean checkout
 
-You need access to the repository, Git and Python 3. The web application itself is static HTML, CSS and JavaScript. Python serves files locally. It never performs model inference.
+Use Git and Node.js 20 or newer. The Node server serves the UI and refreshes the private [threat dashboard](MONITOR.md). Media inference runs entirely in the browser.
 
 ```sh
 git clone https://github.com/Muhammad12710/project13-ai-guardian.git
 cd project13-ai-guardian
-python -m http.server 8000 --bind 127.0.0.1 --directory dist
+npm start
 ```
 
-Open [the local app](http://127.0.0.1:8000/). On Windows, `py -3` can replace `python`. On macOS and Linux, try `python3`. Serving from the loopback interface keeps this development server local to your machine.
+Open [the local app](http://127.0.0.1:8000/). Serving from the loopback interface keeps this development server local to your machine.
 
 Use a modern browser with WebAssembly SIMD, module workers, Canvas and Web Audio. Video compatibility depends on the platform decoder. All model and runtime files are bundled. Once cloned, the scanner can run from the local server without a connection to an inference API.
 
@@ -39,7 +39,9 @@ In the page footer, choose **How it works → Run self-test**. Expect one result
 
 The worker checks the byte count at load time. The separate test suite checks SHA-256 hashes. If you change model versions, independently verify the upstream license, label order, expected tensor shapes, normalization and intended domain. Update the worker's size constants, tests, documentation and third-party notices together. Reassess thresholds using a labeled evaluation set.
 
-## Deploying the app
+## Deploying the manual scanner only
+
+The following steps exclude the dashboard API. To run both parts, follow the [private monitor instructions](MONITOR.md).
 
 1. Run the tests, then publish only the contents of `dist/` to a static HTTPS host. The repository root includes development material that does not need to be served.
 2. Serve `.mjs` as JavaScript and `.wasm` as `application/wasm`. Serve `.bin` files as binary content. An HTML fallback returned for a missing model breaks inference.
