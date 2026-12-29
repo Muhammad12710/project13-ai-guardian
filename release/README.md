@@ -22,6 +22,15 @@ Unaffiliated with Taylor Swift, Taylor Nation, ticket providers and reporting ag
 
 ## Cloudflare Pages
 
-Use the private GitHub repository with branch main, framework preset None, repository root left blank, build command `npm --prefix release test`, output directory `release/dist`, and Node 24. No API keys or private feed data are required. Only the compiled subdirectory is public. The similarly named root dist directory belongs to the private reader and should never be used as the Pages output.
+The [public site](https://swiftie-check.pages.dev/) is hosted on Cloudflare Pages as a Direct Upload project named `swiftie-check`. Production uses `main`. The public site runs independently of the private monitoring service. Changes on GitHub do not trigger automatic publication.
 
-For manual Direct Upload, run the same command locally and upload the contents of release/dist as one zip, with index.html at its root. Choose Git integration at creation time if automated builds are wanted. After deployment, open /#quiz and /#help, then run the browser self-test from How it works.
+Use Node 24 and run these commands from the repository root. Authenticate to the Cloudflare account containing this project. Never commit credentials.
+
+```sh
+CF_PAGES_URL=https://swiftie-check.pages.dev npm --prefix release test
+npx wrangler@4 pages deploy release/dist --project-name swiftie-check --branch main
+```
+
+In Windows PowerShell, use `$env:CF_PAGES_URL = 'https://swiftie-check.pages.dev'` and then `npm --prefix release test` for the first line. Only upload the generated release/dist subdirectory, including _headers. The top-level dist directory belongs to the private reader.
+
+After deployment, open [The 13 test](https://swiftie-check.pages.dev/#quiz) and [Get help](https://swiftie-check.pages.dev/#help), then run the browser self-test from How it works. Confirm the model downloads and verify that a missing path returns a 404.

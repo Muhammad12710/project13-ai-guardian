@@ -1,6 +1,6 @@
 # Swiftie Check · Public beta 3.0
 
-[Open Swiftie Check](https://swiftie-check.profoundpineapple64.chatgpt.site/) · [Try The 13 test](https://swiftie-check.profoundpineapple64.chatgpt.site/#quiz) · [Recovery plan](https://swiftie-check.profoundpineapple64.chatgpt.site/#help) · [Launch kit](docs/LAUNCH.md)
+[Open Swiftie Check](https://swiftie-check.pages.dev/) · [Try The 13 test](https://swiftie-check.pages.dev/#quiz) · [Recovery plan](https://swiftie-check.pages.dev/#help) · [Launch kit](docs/LAUNCH.md)
 
 The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm test` to build and test it. Only release/dist belongs on public static hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
 
