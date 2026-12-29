@@ -70,12 +70,12 @@ function render() {
           esc(f.name) +
           '</b><span>' +
           (f.ok
-            ? f.count + ' read · ' + f.matches + ' matched'
+            ? f.count + ' read · ' + f.matches + ' matched · ' + date(f.lastSuccess, true)
             : esc(f.error) + ' · Last success ' + date(f.lastSuccess, true)) +
           '</span></div>',
       )
       .join('') +
-    '<p>Matches can overlap across feeds. On failure, prior results remain available. Up to 450 items are retained. A refresh within two minutes reuses the latest check.</p>'
+    '<p>News searches run in the background. Manual refreshes on the hosted site reuse the last news results. Matches can overlap across feeds. On failure, prior results remain available. Up to 450 items are retained. A refresh within two minutes reuses the latest check.</p>'
   $('#feed-body').hidden = false
   const now = Date.now(),
     span = Number($('#days').value) * day,
@@ -138,7 +138,7 @@ async function load(refresh = false, quiet = false) {
   const status = $('#feed-status')
   if (!quiet) status.textContent = refresh ? 'Checking public feeds…' : 'Loading report history…'
   try {
-    const response = await fetch('/api/monitor' + (refresh ? '/refresh' : ''), {
+    const response = await fetch('/api/monitor' + (refresh ? '/refresh' : '?at=' + Date.now()), {
       cache: 'no-store',
       method: refresh ? 'POST' : 'GET',
       headers: refresh ? { 'X-Project13': 'refresh' } : {},

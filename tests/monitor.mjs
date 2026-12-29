@@ -61,3 +61,8 @@ assert.deepEqual(
 console.log(
   'Passed: filtering, source restrictions, deduplication, domain masking, outages, persistence and cooldown.',
 )
+const partial = await collect(first, async (src) => src[0] === 'phish' ? read(src) : null, now + 3600000)
+assert.equal(partial.feeds[0].lastSuccess, now)
+assert.equal(partial.feeds[0].matches, first.feeds[0].matches)
+assert.equal(partial.items.find(i => i.url).lastSeen, now)
+assert.equal(partial.items.find(i => !i.url).lastSeen, now + 3600000)

@@ -149,7 +149,24 @@ export async function collect(previous = {}, read = readFeed, now = Date.now()) 
     sources.map(async (src) => {
       const [id, name] = src
       try {
-        const { count, rows } = parseFeed(src, await read(src), now)
+        const xml = await read(src)
+        if (xml === null) {
+          const saved = previous.feeds?.find((x) => x.id === id)
+          return {
+            ...(saved || {
+              id,
+              name,
+              count: 0,
+              matches: 0,
+              ok: false,
+              lastSuccess: null,
+              error: 'Waiting for background check',
+            }),
+            rows: [],
+            retained: true,
+          }
+        }
+        const { count, rows } = parseFeed(src, xml, now)
         return { id, name, count, rows, ok: true, lastSuccess: now }
       } catch (e) {
         const old = previous.feeds?.find((x) => x.id === id)
@@ -188,8 +205,11 @@ export async function collect(previous = {}, read = readFeed, now = Date.now()) 
     .slice(0, 450)
   return {
     checked: now,
-    lastSuccess: results.some((r) => r.ok) ? now : previous.lastSuccess || null,
-    feeds: results.map(({ rows, ...meta }) => ({ ...meta, matches: rows.length })),
+    lastSuccess: results.some((r) => r.ok && !r.retained) ? now : previous.lastSuccess || null,
+    feeds: results.map(({ rows, ...meta }) => ({
+      ...meta,
+      matches: meta.retained ? meta.matches : rows.length,
+    })),
     added,
     items,
   }
@@ -206,7 +226,7 @@ export async function readFeed([, , url]) {
   return buf
 }
 export const file = 'monitor-v2.json'
-export async function handle(request, bucket, read = readFeed) {
+export async function handle(request, bucket, read = readFeed, scheduled = false) {
   const { pathname } = new URL(request.url)
   const send = (x, status = 200) =>
     Response.json(x, {
@@ -223,7 +243,8 @@ export async function handle(request, bucket, read = readFeed) {
     ? await saved.json()
     : { items: [], feeds: [], checked: null, lastSuccess: null, added: 0 }
   if (!updating) return send(data)
-  if (data.checked && Date.now() - data.checked < 120000) return send({ ...data, cached: true })
+  if (!scheduled && data.checked && Date.now() - data.checked < 120000)
+    return send({ ...data, cached: true })
   const next = await collect(data, read)
   const write = await bucket.put(file, JSON.stringify(next), {
     onlyIf: saved ? { etagMatches: saved.etag } : { etagDoesNotMatch: '*' },
