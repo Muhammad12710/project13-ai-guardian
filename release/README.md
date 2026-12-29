@@ -19,3 +19,9 @@ For human testing, try the DM example, review a ticket listing, complete the cha
 Recovery reference: [FTC consumer advice](https://consumer.ftc.gov/articles/what-do-if-you-were-scammed).
 
 Unaffiliated with Taylor Swift, Taylor Nation, ticket providers and reporting agencies.
+
+## Cloudflare Pages
+
+Use the private GitHub repository with branch main, framework preset None, repository root left blank, build command `npm --prefix release test`, output directory `release/dist`, and Node 24. No API keys or private feed data are required. Only the compiled subdirectory is public. The similarly named root dist directory belongs to the private reader and should never be used as the Pages output.
+
+For manual Direct Upload, run the same command locally and upload the contents of release/dist as one zip, with index.html at its root. Choose Git integration at creation time if automated builds are wanted. After deployment, open /#quiz and /#help, then run the browser self-test from How it works.
