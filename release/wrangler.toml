@@ -1,0 +1,8 @@
+name = "swiftie-check"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-06-01"
+
+[[d1_databases]]
+binding = "EXCHANGE"
+database_name = "swiftie-check-exchange"
+database_id = "60e7c274-1941-43eb-9cf0-764b54a47b69"

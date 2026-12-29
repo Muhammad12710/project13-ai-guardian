@@ -1,10 +1,10 @@
 # Swiftie Check · 4.0
 
-[Open Swiftie Check](https://swiftie-check.pages.dev/) · [Try The 13 test](https://swiftie-check.pages.dev/#quiz) · [Recovery plan](https://swiftie-check.pages.dev/#help) · [Launch kit](docs/LAUNCH.md)
+[Open Swiftie Check](https://swiftie-check.pages.dev/) · [Make a bracelet](https://swiftie-check.pages.dev/bracelets/) · [Try The 13 test](https://swiftie-check.pages.dev/#quiz) · [Recovery plan](https://swiftie-check.pages.dev/#help) · [Launch kit](docs/LAUNCH.md)
 
 ## Friendship bracelets
 
-The [bracelet studio](docs/BRACELETS.md) adds 36 editable beads, twelve album palettes, twenty colors, four charms, country labels, image export, gift links and a local collection. Completing The 13 test unlocks Guardian 13. Random exchanges require the Cloudflare Pages Function and D1 binding described in the setup guide. The studio path is `/bracelets/`. Always verify the deployment before sharing the URL.
+The [bracelet studio](docs/BRACELETS.md) adds 36 editable beads, twelve album palettes, twenty colors, four charms, country labels, image export, gift links and a local collection. Completing The 13 test unlocks Guardian 13. Random exchanges require the Cloudflare Pages Function and D1 binding described in the setup guide. Visit [the studio](https://swiftie-check.pages.dev/bracelets/) to make a gift or check a pending exchange.
 
 The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm test` to build and test it. Only release/dist and the swap function belong on public hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
 
