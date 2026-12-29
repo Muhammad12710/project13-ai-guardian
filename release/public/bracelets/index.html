@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>Friendship bracelets · Swiftie Check</title>
+    <meta
+      name="description"
+      content="String a digital friendship bracelet, send one to a friend or trade with another Swiftie."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content="A friendship bracelet for you · Swiftie Check" />
+    <meta property="og:image" content="https://swiftie-check.pages.dev/crowd.webp" />
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/fan.css" />
+    <link rel="stylesheet" href="/bracelets/studio.css" />
+    <script type="module" src="./studio.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="/" class="brand"><img src="/logo.svg" alt="" />Swiftie <span>Check</span></a>
+        <div class="studio-nav">
+          <a href="/">Scanner</a><a href="/#quiz">The 13 test</a
+          ><a href="#collection">Collection <b id="total">0</b></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <h1>Friendship <em>bracelets</em></h1>
+        <p>Make one to keep. Make another to give away.</p>
+      </section>
+      <div class="bench">
+        <section class="tray" aria-label="Bracelet preview">
+          <div id="stamp">Lover</div>
+          <button id="shuffle" class="text">Shuffle colors</button>
+          <canvas id="ring" width="1200" height="1200" aria-label="Bracelet preview"></canvas>
+          <div id="center"><em>For you</em><span>✦ &nbsp; 13 &nbsp; ✦</span></div>
+          <p id="tip">Pick a color, then tap a round bead.</p>
+        </section>
+        <section class="tools" aria-label="Bracelet maker">
+          <p id="incoming" hidden></p>
+          <label for="era">Album palette</label
+          ><select id="era"></select>
+          <div class="caption"><label for="phrase">Letter beads</label><span id="counter"></span></div>
+          <input
+            type="text"
+            id="phrase"
+            maxlength="13"
+            autocapitalize="characters"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Up to 13 letters"
+            aria-describedby="limit"
+          />
+          <div class="inserts">
+            <div id="symbols"></div>
+            <button class="text" id="album">Use album name</button>
+          </div>
+          <small id="limit">A–Z, numbers, spaces and symbols. Skip personal details.</small>
+          <div class="caption">
+            <strong id="paintLabel">Bead color</strong><button class="text" id="undo">Undo</button>
+          </div>
+          <div id="swatches" role="group" aria-labelledby="paintLabel"></div>
+          <div class="edit">
+            <button id="prev" aria-label="Previous bead">−</button
+            ><span id="beadNo" aria-live="polite">Pick a bead</span
+            ><button id="next" aria-label="Next bead">+</button
+            ><button class="text" id="fill">Fill all beads</button>
+          </div>
+          <div class="pair">
+            <div>
+              <label for="charm">Charm</label
+              ><select id="charm"></select>
+            </div>
+            <div>
+              <label for="country">Country <small>(optional)</small></label
+              ><select id="country">
+                <option value="">No country</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button class="outline" id="save">Keep it</button
+            ><button class="outline" id="png">Save PNG</button
+            ><button class="send" id="send">Copy gift link</button>
+          </div>
+          <p role="status" id="note"></p>
+          <input id="manual" aria-label="Copy this gift link" readonly hidden />
+        </section>
+      </div>
+      <section class="swap" id="swap">
+        <div>
+          <h2>Trade with a <em>Swiftie</em></h2>
+          <p>
+            Swap a copy with a random fan. Only a preset phrase, your palette, colors, charm and optional
+            country are shared. You keep the original.
+          </p>
+          <details>
+            <summary>How trades work</summary>
+            <p>
+              No chat or usernames. Check back in this browser within seven days. You can withdraw before
+              a match. A match stays available until collected or expired. Unclaimed designs expire after
+              seven days and are removed on the next exchange request. Countries are self-selected.
+            </p>
+            <p>
+              We store the design, a random request identifier and expiry on Cloudflare. A short-lived
+              network fingerprint limits spam. Hosting services can process request metadata. Gift links
+              and your collection work without joining.
+            </p>
+          </details>
+        </div>
+        <div class="tradebox">
+          <label for="safe">Swap phrase</label
+          ><select id="safe"></select>
+          <p id="previewText"></p>
+          <div class="swapActions">
+            <button class="send" id="trade">Join random swap</button
+            ><button class="text" id="withdraw" hidden>Withdraw</button>
+          </div>
+          <p role="status" id="state"></p>
+        </div>
+      </section>
+      <section id="collection">
+        <div class="caption">
+          <h2>My collection</h2>
+          <span id="places"></span>
+        </div>
+        <p id="storage">Saved on this browser. Keep a gift link or PNG before clearing site data.</p>
+        <div class="shelf" id="shelf"></div>
+        <div class="reward">
+          <canvas width="300" height="300" id="prize" aria-hidden="true"></canvas>
+          <div>
+            <h3>Guardian 13</h3>
+            <p id="unlock">Complete all 13 scenarios to unlock the gold and midnight edition.</p>
+          </div>
+          <a href="/#quiz" class="outline">Take the test</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <p>Swiftie Check · Independent fan project. Unaffiliated with Taylor Swift or her team.</p>
+        <a href="/">Back to scanner</a>
+      </div>
+    </footer>
+  </body>
+</html>

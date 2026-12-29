@@ -142,8 +142,8 @@ export function pages(page, totals, icon) {
     return [
       'Privacy',
       `<p>The scanner processes your inputs in this browser. It never opens a submitted link or uploads a file for analysis.</p>
- <h3>What stays here</h3><p>Only scan counts stay in this browser. Challenge answers and recovery choices reset when you close them. Files, URLs, messages, scores and filenames are excluded. You can reset counts in Scan stats. Saved text reports may include a domain and are yours to manage.</p>
- <h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
+ <h3>What stays here</h3><p>The scanner saves only aggregate counts. Challenge answers and recovery choices reset when you close them. Files, URLs, messages, scores and filenames are excluded. You can reset counts in Scan stats. Saved text reports may include a domain and are yours to manage.</p>
+ <h3>Friendship bracelets</h3><p>The collection, quiz reward and pending swap key are stored on this browser. Gift links include your design in the URL fragment. Anyone with a link can read the design. A random swap sends a preset design and optional self-selected country to Cloudflare for matching. The exchange keeps a request identifier and expiring designs. Short-lived network fingerprints limit spam. See the exchange for retention details.</p><h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
         btn('stats', 'Scan stats', 'activity'),
     ]
   if (page === 'method')

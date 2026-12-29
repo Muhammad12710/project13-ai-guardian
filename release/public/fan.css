@@ -45,3 +45,20 @@ nav {gap:clamp(14px,2.1vw,32px)}
  .brand img {display:none}
  .brand {font-size:1.1rem}
 }
+
+.gifts, .prize {display:flex;align-items:center;gap:20px}
+.gifts {margin-top:34px;border-top:1px solid var(--line);padding-top:19px}
+.gifts canvas {width:144px;height:auto;transform:rotate(-12deg)}
+.gifts em {color:#b52e1d}
+.gifts a {margin-left:auto;text-decoration:none}
+.gifts p {margin-top:9px}
+.gifts+.challenge {margin-top:14px}
+.prize {border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:15px}
+.prize canvas {width:100px;height:auto}
+.prize a {color:#9b2e18;font-weight:650}
+@media(max-width:740px){
+ .gifts{display:grid;grid-template-columns:28% 1fr;gap:12px 18px;padding-bottom:14px}
+ .gifts canvas{width:100%}.gifts a{grid-column:2;justify-self:start;margin-left:0}
+ .gifts h2{font-size:1.87rem}
+ .prize {gap:12px}.prize canvas {width:74px}
+}

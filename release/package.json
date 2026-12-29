@@ -1,1 +1,10 @@
-{"name":"swiftie-check","private":true,"version":"3.0.0","type":"module","scripts":{"build":"node build.mjs","test":"node build.mjs && node tests/rules.mjs && node tests/models.mjs && node tests/fans.mjs"}}
+{
+  "name": "swiftie-check",
+  "private": true,
+  "version": "4.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node tests/rules.mjs && node tests/models.mjs && node tests/fans.mjs && node tests/bracelets.mjs && node tests/exchange.mjs"
+  }
+}
