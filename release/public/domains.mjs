@@ -30,7 +30,7 @@ export const endpoint = '/api/domains'
 export async function loadList() {
   try {
     const res = await fetch(endpoint, {
-      signal: AbortSignal.timeout(3500),
+      signal: AbortSignal.timeout(9500),
       redirect: 'error',
       credentials: 'omit',
       cache: 'no-store',
