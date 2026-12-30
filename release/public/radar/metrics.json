@@ -1,0 +1,186 @@
+{
+  "base": {
+    "total": 1000,
+    "ai": 500,
+    "vision": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4586,
+      "fpr": 0.0,
+      "counts": [
+        500,
+        0,
+        500,
+        0
+      ]
+    },
+    "spectrum": {
+      "accuracy": 0.655,
+      "precision": 0.8571,
+      "recall": 0.372,
+      "f1": 0.5188,
+      "roc_auc": 0.8555,
+      "fpr": 0.062,
+      "counts": [
+        469,
+        31,
+        314,
+        186
+      ]
+    },
+    "blend": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.8455,
+      "fpr": 0.0,
+      "counts": [
+        500,
+        0,
+        500,
+        0
+      ]
+    }
+  },
+  "jpeg": {
+    "total": 1000,
+    "ai": 500,
+    "vision": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4606,
+      "fpr": 0.0,
+      "counts": [
+        500,
+        0,
+        500,
+        0
+      ]
+    },
+    "spectrum": {
+      "accuracy": 0.657,
+      "precision": 0.8428,
+      "recall": 0.386,
+      "f1": 0.5295,
+      "roc_auc": 0.8539,
+      "fpr": 0.072,
+      "counts": [
+        464,
+        36,
+        307,
+        193
+      ]
+    },
+    "blend": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.8442,
+      "fpr": 0.0,
+      "counts": [
+        500,
+        0,
+        500,
+        0
+      ]
+    }
+  },
+  "small": {
+    "total": 1000,
+    "ai": 500,
+    "vision": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.4634,
+      "fpr": 0.0,
+      "counts": [
+        500,
+        0,
+        500,
+        0
+      ]
+    },
+    "spectrum": {
+      "accuracy": 0.625,
+      "precision": 0.931,
+      "recall": 0.27,
+      "f1": 0.4186,
+      "roc_auc": 0.8858,
+      "fpr": 0.02,
+      "counts": [
+        490,
+        10,
+        365,
+        135
+      ]
+    },
+    "blend": {
+      "accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.8775,
+      "fpr": 0.0,
+      "counts": [
+        500,
+        0,
+        500,
+        0
+      ]
+    }
+  },
+  "external": {
+    "total": 245,
+    "ai": 123,
+    "vision": {
+      "accuracy": 0.498,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5614,
+      "fpr": 0.0,
+      "counts": [
+        122,
+        0,
+        123,
+        0
+      ]
+    },
+    "spectrum": {
+      "accuracy": 0.6041,
+      "precision": 0.7708,
+      "recall": 0.3008,
+      "f1": 0.4327,
+      "roc_auc": 0.7408,
+      "fpr": 0.0902,
+      "counts": [
+        111,
+        11,
+        86,
+        37
+      ]
+    },
+    "blend": {
+      "accuracy": 0.498,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.7456,
+      "fpr": 0.0,
+      "counts": [
+        122,
+        0,
+        123,
+        0
+      ]
+    }
+  }
+}

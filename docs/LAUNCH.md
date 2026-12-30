@@ -2,6 +2,12 @@
 
 [Public scanner](https://swiftie-check.pages.dev/) · [The 13 test](https://swiftie-check.pages.dev/#quiz) · [Help after a scam](https://swiftie-check.pages.dev/#help)
 
+## Radar launch draft
+
+Swifties, would you trust a ticket screenshot? I built Swiftie Check so you can practice on fictional offers, see the warning signs and make a friendship bracelet. Try for 13/13 to collect both rewards. Radar shows what’s been reviewed and where our image checks still miss fakes. Free and independent.
+
+https://swiftie-check.pages.dev/radar/
+
 ## Short post
 
 Swifties, would a screen recording convince you to buy a resale ticket?

@@ -195,7 +195,7 @@ export function paint(g, d, { selected = -1, card = false, scale = 1 } = {}) {
   if (card) {
     g.fillStyle = '#332828'
     g.font = 'italic 81px Georgia,serif'
-    g.fillText(rare(d) ? 'Guardian' : 'For you', 0, 18)
+    g.fillText(rare(d) ? (d.t==='FEARLESS 13'?'Fearless':'Guardian') : 'For you', 0, 18)
     g.fillStyle = '#ac4132'
     g.font = 'bold 22px Arial,sans-serif'
     g.fillText('✦   13   ✦', 0, 76)

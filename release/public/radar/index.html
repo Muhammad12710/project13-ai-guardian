@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Radar · Swiftie Check</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/fan.css" />
+    <link rel="stylesheet" href="radar.css" />
+    <script type="module" src="radar.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"><img src="/logo.svg" alt="" />Swiftie <span>Check</span></a
+        ><a class="outline" href="/">Back to scanner</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="lead">
+        <div>
+          <span class="kicker">Swiftie Check &nbsp; / &nbsp; Safety desk</span>
+          <h1>Fan <em>radar.</em></h1>
+        </div>
+        <p>
+          See what’s been reviewed, read the latest safety report and find out how the detectors
+          performed.
+        </p>
+      </section>
+      <div class="jump">
+        <a href="#alerts">Alerts</a><a href="#reports">Reports</a><a href="#guide">Safety guide</a
+        ><a href="#benchmark">Benchmark</a><a href="#extension">Extension</a>
+      </div>
+      <div class="line">
+        <p id="health" role="status">Checking feed status…</p>
+        <button class="text" id="reload">Refresh</button>
+      </div>
+      <section id="alerts">
+        <div class="line">
+          <h2>Reviewed <em>alerts</em></h2>
+          <button class="outline" id="notify">Notify on this tab</button>
+        </div>
+        <p id="info">
+          Only moderator decisions from the last 90 days appear here. Notifications require an open tab.
+        </p>
+        <div id="decisions" aria-live="polite"></div>
+        <a href="/#domains" class="red">Suggest a domain for review ↗</a>
+      </section>
+      <section id="reports">
+        <div class="line">
+          <h2>Safety <em>report</em></h2>
+          <select id="period" aria-label="Report period" disabled>
+            <option>No data yet</option>
+          </select>
+        </div>
+        <div id="counts"></div>
+        <div id="topics"></div>
+        <p id="coverage">
+          Weekly and monthly reports use UTC dates. Counts cover matching headlines by publication date
+          and phishing listings by first observation, including earlier stories found later. They are not
+          counts of confirmed fraud or victims.
+        </p>
+        <details>
+          <summary>Source health and coverage</summary>
+          <div id="feeds"></div>
+          <p>
+            Google News searches include indexed social coverage. There is no direct access to private
+            accounts. Empty searches and failed feeds can miss stories. The reader retains up to 450
+            recent leads. Similar titles are grouped by word overlap. Repetition does not independently
+            verify a story.
+          </p>
+        </details>
+        <button class="outline" id="save" disabled>Download report</button>
+      </section>
+      <section id="guide">
+        <div class="line">
+          <h2>Before you <em>pay</em></h2>
+          <select id="lang" aria-label="Guide language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="ru">Русский</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+        <ol id="advice"></ol>
+        <a class="red" href="/#help">Already shared money or a code? Get help ↗</a>
+      </section>
+      <section id="benchmark">
+        <h2>Detector <em>benchmark</em></h2>
+        <p>
+          How often did the full-image models flag a generated image? Compare the original files with
+          compressed and resized versions. On the original set ViT missed all 500 generated images at the
+          cutoff. The frequency model caught 186 and flagged 31 real images. Do not use a low score to
+          authenticate a photo.
+        </p>
+        <div id="bench">Loading measured results…</div>
+        <a
+          class="red"
+          href="https://github.com/Muhammad12710/project13-ai-guardian/tree/main/release/bench"
+          rel="noreferrer"
+          >Methods, datasets and limitations ↗</a
+        >
+      </section>
+      <section id="extension">
+        <h2>Browser <em>alerts</em></h2>
+        <p>
+          Optional test builds for Chrome and Firefox. Compare the current hostname to the reviewed list
+          on your device. The extension can read navigation addresses. It does not send them to us. It
+          also checks for new reviewed alerts.
+        </p>
+        <div class="jump">
+          <a href="/chrome.zip" download>Chrome ZIP ↓</a><a href="/firefox.zip" download>Firefox ZIP ↓</a
+          ><a href="https://github.com/Muhammad12710/project13-ai-guardian/tree/main/release/extension"
+            >Installation &amp; permissions ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">Independent fan project. Unaffiliated with Taylor Swift or her team.</div>
+    </footer>
+  </body>
+</html>

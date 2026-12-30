@@ -43,8 +43,10 @@ function record(level) {
   } catch {}
 }
 $('.modes').innerHTML = labels
-  .map((_, index) => [0,6,4,5,1,2,3][index])
-  .map(i => '<button aria-pressed="false" data-k="' + i + '">' + icon(types[i]) + labels[i] + '</button>')
+  .map((_, index) => [0, 6, 4, 5, 1, 2, 3][index])
+  .map(
+    (i) => '<button aria-pressed="false" data-k="' + i + '">' + icon(types[i]) + labels[i] + '</button>',
+  )
   .join('')
 function clearResult() {
   notice.textContent = ''
@@ -62,9 +64,16 @@ function render() {
   clearResult()
   sample = false
   file = null
-  document.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.k) === k))
+  document
+    .querySelectorAll('[data-k]')
+    .forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.k) === k))
   let mediaType = media[k]
-  const prompt = k === 6 ? 'Direct message' : k === 4 ? 'Ticket listing or seller message' : 'Merch listing or seller message'
+  const prompt =
+    k === 6
+      ? 'Direct message'
+      : k === 4
+        ? 'Ticket listing or seller message'
+        : 'Merch listing or seller message'
   form.innerHTML =
     (k > 3
       ? '<label>' +
@@ -72,23 +81,25 @@ function render() {
         '<textarea spellcheck="false" autocomplete="off" maxlength="4000" id="listing" rows="3" placeholder="Paste English text. Remove names, payment details and ticket codes."></textarea></label>'
       : '') +
     '<div class="row">' +
-    (k === 6 ? '' : mediaType
-      ? '<input hidden type="file" id="file" accept="' +
-        mediaType[0] +
-        '"><button class="drop" type="button" id="drop">' +
-        icon('cloud-upload') +
-        '<span><b id="fileName">Choose or drop ' +
-        (k === 2 ? 'an audio file' : k === 1 ? 'an image' : 'a video') +
-        '</b><small>' +
-        mediaType[1] +
-        ' · Max ' +
-        mediaType[2] +
-        ' MB</small></span></button>'
-      : '<div class="field">' +
-        icon('link') +
-        '<input type="text" id="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Website address" maxlength="4096" placeholder="' +
-        (k === 0 ? 'Paste a link here…' : 'Listing URL (optional)') +
-        '"></div>') +
+    (k === 6
+      ? ''
+      : mediaType
+        ? '<input hidden type="file" id="file" accept="' +
+          mediaType[0] +
+          '"><button class="drop" type="button" id="drop">' +
+          icon('cloud-upload') +
+          '<span><b id="fileName">Choose or drop ' +
+          (k === 2 ? 'an audio file' : k === 1 ? 'an image' : 'a video') +
+          '</b><small>' +
+          mediaType[1] +
+          ' · Max ' +
+          mediaType[2] +
+          ' MB</small></span></button>'
+        : '<div class="field">' +
+          icon('link') +
+          '<input type="text" id="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Website address" maxlength="4096" placeholder="' +
+          (k === 0 ? 'Paste a link here…' : 'Listing URL (optional)') +
+          '"></div>') +
     '<button id="submit" class="primary">' +
     'Check ' +
     names[k] +
@@ -99,10 +110,10 @@ function render() {
           '',
           'Use a clear portrait.',
           'Use 4.1–180 seconds of clear speech without music.',
-          'Use a 0.5–600 second clip. Five still frames will be checked.',
+          'Use a 0.5–600 second clip. 5–13 frames. Audio for supported clips of 4.1–60s up to 15 MB.',
         ][k] +
         ' First scan downloads about ' +
-        (k === 2 ? '13' : '100') +
+        (k === 2 ? '13' : '112') +
         ' MB for local analysis.</p>'
       : '') +
     '<div class="meta"><span>' +
@@ -211,8 +222,27 @@ function showResult(r) {
     esc(title) +
     '</div><p>' +
     esc(r.summary) +
-    '</p><ul>' +
-    lines.map((x) => '<li>' + esc(x) + '</li>').join('') +
+    '</p>' +
+    (r.bars
+      ? '<section class="meters"><h3>Signal strength <small>0 – 100</small></h3>' +
+        r.bars
+          .map(
+            ([label, v]) =>
+              '<div><span>' +
+              esc(label) +
+              '</span><b>' +
+              (v * 100).toFixed(1) +
+              '</b><meter aria-label="' +
+              esc(label) +
+              '" value="' +
+              v +
+              '" min="0" max="1"></meter></div>',
+          )
+          .join('') +
+        '<a href="/radar/#benchmark">See detector test results ↗</a></section>'
+      : '') +
+    '<ul>' +
+    (r.bars ? r.notes : lines).map((x) => '<li>' + esc(x) + '</li>').join('') +
     '</ul><h3>What to do next</h3><p>' +
     esc(r.action) +
     '</p><p class="fine">' +
@@ -308,7 +338,7 @@ document.addEventListener('click', (e) => {
   }
   if (btn.matches('a[href="#scanner"]')) {
     e.preventDefault()
-    if(location.hash!=="#scanner")location.hash="scanner"
+    if (location.hash !== '#scanner') location.hash = 'scanner'
     window.scrollTo(0, 0)
   }
 })
@@ -318,17 +348,16 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('drop', (e) => e.preventDefault())
 document.addEventListener('dragover', (e) => e.preventDefault())
 function highlight() {
-
   let below = $('#guides').getBoundingClientRect().top < innerHeight * 0.55 && scrollY > 80
   document
     .querySelectorAll('nav a')
-    .forEach((a, i) => a.classList.toggle('active', i === (below ? 1 : 0)))
+    .forEach((a, i) => a.classList.toggle('active', a.hash === (below ? '#guides' : '#scanner')))
 }
 window.addEventListener('scroll', highlight, { passive: true })
 render()
 highlight()
 function openSharedPage() {
-  if (['#quiz','#help','#report','#domains'].includes(location.hash)) {
+  if (['#quiz', '#help', '#report', '#domains'].includes(location.hash)) {
     const page = location.hash.slice(1)
     history.replaceState(null, '', location.pathname)
     showPage(page)
@@ -337,7 +366,10 @@ function openSharedPage() {
 window.addEventListener('hashchange', openSharedPage)
 openSharedPage()
 let diagnostic
-dialog.addEventListener('close', () => { diagnostic?.abort(); if (!dialog.open) $('#content').replaceChildren() })
+dialog.addEventListener('close', () => {
+  diagnostic?.abort()
+  if (!dialog.open) $('#content').replaceChildren()
+})
 dialog.addEventListener('click', async (e) => {
   if (e.target.id !== 'diagnose') return
   const btn = e.target,

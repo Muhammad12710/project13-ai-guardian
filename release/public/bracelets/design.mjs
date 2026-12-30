@@ -77,6 +77,7 @@ export function make(e = 6, t = eras[e][1], s = 0, c = '') {
     p: Array.from({ length: count }, (_, i) => palette[i % palette.length].toString(20)).join(''),
   }
 }
+export const perfect = { ...make(7, 'FEARLESS 13', 3), p: 'h3a584'.repeat(6) }
 export const special = { ...make(9, 'GUARDIAN 13', 2), p: 'b5fab4'.repeat(6) }
 export function valid(d) {
   return (
@@ -112,7 +113,7 @@ export function decode(code) {
     return null
   }
 }
-export const rare = (d) => valid(d) && encode(d) === encode(special)
+export const rare = (d) => valid(d) && [special,perfect].some(reward=>encode(d)===encode(reward))
 export const storeKey = 'swiftie:bracelets:1'
 export function collection() {
   try {

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Swiftie Check</title>
+  <style>
+    body {
+      width: 272px;
+      padding: 12px 16px;
+      background: #faf8ef;
+      color: #241d1d;
+      font: 15px/1.45 system-ui;
+    }
+    h1 {
+      font: 32px Georgia;
+      margin: 0;
+    }
+    span,
+    a {
+      color: #b3291b;
+    }
+    small {
+      display: block;
+      margin: 12px 0;
+    }
+    a {
+      font-weight: bold;
+    }
+  </style>
+  <h1>Swiftie <span>Check</span></h1>
+  <p id="result">Checking the local list…</p>
+  <small id="stamp"></small>
+  <label><input type="checkbox" id="opt" /> Notify me about Radar alerts</label>
+  <p>
+    <a href="https://swiftie-check.pages.dev/radar/" target="_blank" rel="noreferrer">Open Radar ↗</a>
+  </p>
+  <script src="popup.js"></script>
+</html>

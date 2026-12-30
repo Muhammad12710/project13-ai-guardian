@@ -34,7 +34,7 @@ export async function diagnose(change, signal) {
           throw Error('Expected an alert.')
       } else {
         const r = await scanMedia(k, await fixture(k), show, signal)
-        if (r.notes.length !== (k === 3 ? 5 : 1) || r.notes.some((s) => s.includes('NaN')))
+        if (!r.bars?.length || r.bars.some(([, v]) => !Number.isFinite(v)))
           throw Error('Invalid response.')
       }
       statuses.push(labels[k] + ' · Passed')

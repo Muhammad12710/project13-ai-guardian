@@ -1,4 +1,4 @@
-import { keep, special, make } from './bracelets/design.mjs'
+import { keep, special, perfect, make } from './bracelets/design.mjs'
 import { paint } from './bracelets/paint.mjs'
 // Fictional situations. Each row contains the preferred action, alternative and explanation.
 export const scenarios = [
@@ -181,17 +181,23 @@ export function activateFanPage(page, root) {
       prize.className = 'prize'
       prize.innerHTML =
         '<canvas width="300" height="300"></canvas><div><strong>Guardian 13 unlocked</strong><p></p><a href="/bracelets/#collection">Open my collection</a></div>'
-      paint(prize.querySelector('canvas').getContext('2d'), special, { scale: 0.25 })
+      const flawless = score === 13
+      const reward = flawless ? perfect : special
+      if (flawless) prize.querySelector('strong').textContent = 'Perfect score · Fearless 13 unlocked'
+      paint(prize.querySelector('canvas').getContext('2d'), reward, { scale: 0.25 })
       try {
         keep(special, 'Reward')
-        prize.querySelector('p').textContent = 'The midnight and gold bracelet is in your collection.'
+        if (flawless) keep(perfect, 'Reward')
+        prize.querySelector('p').textContent = flawless
+          ? 'Both Guardian 13 and Fearless 13 are in your collection.'
+          : 'The midnight and gold bracelet is in your collection.'
       } catch {
         prize.querySelector('p').textContent = 'No storage available. Save your reward as an image.'
         const image = prize.querySelector('canvas')
         image.width = image.height = 1200
-        paint(image.getContext('2d'), special, { card: true })
+        paint(image.getContext('2d'), reward, { card: true })
         const link = prize.querySelector('a')
-        link.download = 'Guardian-13.png'
+        link.download = flawless ? 'Fearless-13.png' : 'Guardian-13.png'
         link.href = image.toDataURL()
         link.textContent = 'Download reward'
       }

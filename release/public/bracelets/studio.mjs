@@ -81,7 +81,7 @@ function redraw() {
       ['heart', 'star', 'spark', 'moon'][design.s] +
       ' charm',
   )
-  $('stamp').textContent = rare(design) ? 'Guardian 13' : eras[design.e][0]
+  $('stamp').textContent = rare(design) ? design.t : eras[design.e][0]
   $('counter').textContent = $('phrase').value.length + ' / 13'
   $('undo').disabled = !previous.length
   $('beadNo').textContent = selected === -1 ? 'Pick a bead' : 'Bead ' + (selected + 1)
@@ -179,8 +179,8 @@ $('prev').onclick = () => step(-1)
 $('next').onclick = () => step(1)
 $('save').onclick = () => {
   try {
-    if (rare(design) && !collection().some((x) => x.kind === 'Reward'))
-      return msg('Complete The 13 test to collect Guardian 13.')
+    if (rare(design) && !collection().some((x) => x.kind === 'Reward' && encode(x.d) === encode(design)))
+      return msg('Earn this design in The 13 test.')
     const added = keep(design, kind)
     shelf()
     redraw()
@@ -236,7 +236,7 @@ function shelf() {
     items.length + ' saved · ' + places.size + (places.size === 1 ? ' country' : ' countries')
   shelfObserver?.disconnect()
   $('shelf').replaceChildren()
-  $('unlock').textContent = items.some((x) => x.kind === 'Reward')
+  $('unlock').textContent = items.some((x) => x.kind === 'Reward' && encode(x.d) === encode(design))
     ? 'Unlocked by completing The 13 test.'
     : 'Complete all 13 scenarios to unlock the gold and midnight edition.'
   for (const item of items) {
