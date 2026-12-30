@@ -62,3 +62,14 @@ nav {gap:clamp(14px,2.1vw,32px)}
  .gifts h2{font-size:1.87rem}
  .prize {gap:12px}.prize canvas {width:74px}
 }
+
+.suggest {display:grid; gap:16px; margin:22px 0 6px; font-size:15px; min-width:0; grid-template-columns:minmax(0,1fr)}
+.suggest label {display:grid; gap:7px; font-weight:600; min-width:0}
+.suggest input[type=text], .suggest select {width:100%; min-width:0; background:var(--white); border:1px solid var(--line); border-radius:9px; color:var(--ink); font-family:inherit;font-weight:400;font-size:16px; padding:12px}
+.suggest .proof {padding:14px 16px; background:var(--paper); border-left:3px solid var(--red); font-size:14px}
+.proof strong {display:block; overflow-wrap:anywhere; font-size:18px; margin-top:4px}
+.suggest small {color:var(--muted); line-height:1.5; font-size:14px}
+.suggest .agree {display:flex; align-items:center; font-weight:400}
+.agree input {width:18px; height:18px; flex:none; accent-color:var(--red)}
+.suggest .primary {width:100%; height:48px}
+.suggest .primary:disabled {opacity:.5;cursor:default}

@@ -6,13 +6,13 @@
 
 Swifties, would a screen recording convince you to buy a resale ticket?
 
-I built Swiftie Check in Kazakhstan to help fans spot scam DMs, ticket offers and suspicious clips. Free, independent, no sign-up. Try the 13-question challenge and tell me which one made you pause.
+I built Swiftie Check to help fans spot scam DMs, ticket offers and suspicious clips. Free, independent, no sign-up. Try the 13-question challenge and tell me which one made you pause.
 
 https://swiftie-check.pages.dev/#quiz
 
 ## Community introduction
 
-Hi Swifties! I’m a fan and a cybersecurity developer from Kazakhstan. I made Swiftie Check because a message promising a ticket or a chance to meet Taylor can put a lot of pressure on someone.
+Hi Swifties! I’m a fan and a cybersecurity developer. I made Swiftie Check because a message promising a ticket or a chance to meet Taylor can put a lot of pressure on someone.
 
 You can try a fictional DM, check a resale offer, or use the recovery checklist if you already sent something. Your messages and files are checked in your browser. The media models can make mistakes, so please verify claims independently.
 
@@ -29,6 +29,6 @@ https://swiftie-check.pages.dev/
 
 ## A single optional message to Taylor Nation
 
-Hi Taylor Nation! I built Swiftie Check, a free independent fan project from Kazakhstan. It helps Swifties recognize suspicious DMs and ticket offers. Would your team be open to reviewing the fan safety checklist or suggesting an official resource to include? https://swiftie-check.pages.dev/
+Hi Taylor Nation! I built Swiftie Check, a free independent fan project. It helps Swifties recognize suspicious DMs and ticket offers. Would your team be open to reviewing the fan safety checklist or suggesting an official resource to include? https://swiftie-check.pages.dev/
 
 Use community feedback first. Respect moderation rules, do not imply endorsement and never post private examples. These are drafts only.

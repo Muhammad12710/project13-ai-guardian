@@ -16,7 +16,7 @@ import {
 import { layout } from '../public/bracelets/paint.mjs'
 for (const [e] of eras.entries()) {
   for (const text of [...words, 'A♥★✦☾', '1234567890123']) {
-    const d = make(e, text, e % 4, 'KZ')
+    const d = make(e, text, e % 4, 'CA')
     assert.deepEqual(decode(encode(d)), d)
     assert.equal(layout(d).length, 36)
     assert.equal(tradable(d), words.includes(text))

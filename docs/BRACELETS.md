@@ -24,8 +24,9 @@ Requires Node 24, Wrangler 4, Pages and D1. Run from release. Bind EXCHANGE in w
 
 ```sh
 npx wrangler@4 d1 execute EXCHANGE --remote --file=exchange.sql
+npx wrangler@4 d1 execute EXCHANGE --remote --file=domains.sql
 CF_PAGES_URL=https://swiftie-check.pages.dev npm test
 npx wrangler@4 pages deploy dist --project-name swiftie-check --branch main
 ```
 
-The Pages Function handles POST /api/swap. All other paths serve static assets. Using the dashboard ZIP uploader alone will omit the exchange backend. No credentials belong in the repository. The Pages and D1 limits apply separately. Keep the worker and database in the same Cloudflare account.
+The Pages Function handles POST /api/swap. The separate [domain review](DOMAINS.md) function handles /api/domains. Apply domains.sql before releasing both functions. Using the dashboard ZIP uploader alone will omit the exchange backend. No credentials belong in the repository. The Pages and D1 limits apply separately. Keep the worker and database in the same Cloudflare account.

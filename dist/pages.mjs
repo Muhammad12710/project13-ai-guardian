@@ -157,7 +157,7 @@ export function pages(page, totals, icon) {
     ]
   return [
     'About Project 13',
-    `<p>Project 13 is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Built in Kazakhstan · Experimental release 2.0</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
+    `<p>Project 13 is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Experimental release 2.0</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
       btn('method', 'How it works', 'scan-line') +
       btn('privacy', 'Privacy', 'lock-keyhole') +
       all,

@@ -1,3 +1,4 @@
+import { loadList, setupReport } from './domains.mjs'
 import { labels, examples, assess } from './checks.mjs'
 import { media, validate, scanMedia } from './media.mjs'
 import { fanPage, activateFanPage } from './fan.mjs'
@@ -164,9 +165,17 @@ form.onsubmit = async (e) => {
     const change = (msg) => {
       if (task === run) notice.textContent = msg
     }
+    const address = $('#url')?.value || ''
+    const listing = $('#listing')?.value || ''
+    let reviewed
+    if (!media[k] && !sample && (address.trim() || /https?:\/\//i.test(listing))) {
+      change('Loading the community list…')
+      reviewed = await loadList()
+      if (task !== run) return
+    }
     const result = media[k]
       ? await scanMedia(k, file, change, run.signal)
-      : assess(k, $('#url')?.value || '', $('#listing')?.value || '')
+      : assess(k, address, listing, reviewed)
     if (task !== run) return
     if (!sample) record(result.level)
     showResult(result)
@@ -259,6 +268,7 @@ function showPage(page) {
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
   $('#close').focus({ preventScroll: true })
+  if (page === 'domains') setupReport($('#content'))
   activateFanPage(page, $('#content'))
   if (page === 'stats' && $('#erase'))
     $('#erase').onclick = () => {
@@ -318,7 +328,7 @@ window.addEventListener('scroll', highlight, { passive: true })
 render()
 highlight()
 function openSharedPage() {
-  if (['#quiz','#help','#report'].includes(location.hash)) {
+  if (['#quiz','#help','#report','#domains'].includes(location.hash)) {
     const page = location.hash.slice(1)
     history.replaceState(null, '', location.pathname)
     showPage(page)

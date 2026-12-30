@@ -100,14 +100,28 @@ export function pages(page, totals, icon) {
         )
         .join(''),
     ]
+  if (page === 'domains')
+    return [
+      'Suggest a domain',
+      `<p>Help other Swifties spot scams. We review suggestions before listing a domain. No complaint goes to an outside service.</p>
+      <div class="suggest">
+        <label>Website address<input id="candidate" type="text" inputmode="url" placeholder="Paste a link or domain" maxlength="4096" spellcheck="false" autocomplete="off"></label>
+        <label>Why are you concerned?<select id="reason"><option value="tickets">Ticket fraud</option><option value="store">Fake store</option><option value="phishing">Phishing</option><option value="impersonation">Impersonation</option></select></label>
+        <div class="proof">Domain for review<strong id="domainPreview">No domain selected</strong></div>
+        <small>Only the domain above and your category will be sent. Skip private links and personal subdomains. Approved domains become public for 30 days.</small>
+        <label class="agree"><input type="checkbox" id="consent" disabled> I want to share this domain for review.</label>
+        <button id="sendDomain" type="button" class="primary" disabled>Send for review</button>
+        <span role="status" id="domainStatus"></span>
+      </div>` + btn('privacy', 'Privacy', 'lock-keyhole'),
+    ]
   if (page === 'report')
     return [
       'Report a scam',
       `<p>If you paid or shared a password, secure your account and contact your payment provider first.</p>
- <h3>1. Save the details privately</h3><p>Keep the post URL, seller handle, date, receipts and messages. Hide ticket barcodes, payment details and personal data in screenshots. Avoid downloading or resending abusive content.</p>
+ ` + btn('domains', 'Suggest a domain for review', 'link') + `<h3>1. Save the details privately</h3><p>Keep the post URL, seller handle, date, receipts and messages. Hide ticket barcodes, payment details and personal data in screenshots. Avoid downloading or resending abusive content.</p>
  <h3>2. Report it on the platform</h3><p>Use the post or profile menu and choose Report. Select scam, fraud or impersonation as appropriate. Contact the original ticket seller through its own help center for ticket issues.</p>
  <h3>3. Choose a reporting channel</h3><p>Use your country’s consumer protection or cybercrime service. For US fraud reports, visit ${external('https://reportfraud.ftc.gov/', 'ReportFraud.ftc.gov')}. For a suspected phishing page, use ${external('https://safebrowsing.google.com/safebrowsing/report_phish/', 'Google Safe Browsing')}.</p>
- <p class="fine">External sites have their own privacy policies. Swiftie Check does not submit a report or send your scan data.</p>` +
+ <p class="fine">External sites have their own privacy policies. External reports are up to you. Domain suggestions are separate and optional.</p>` +
         btn('help', 'Make a recovery plan', 'shield-check'),
     ]
   if (page === 'stats') {
@@ -143,13 +157,13 @@ export function pages(page, totals, icon) {
       'Privacy',
       `<p>The scanner processes your inputs in this browser. It never opens a submitted link or uploads a file for analysis.</p>
  <h3>What stays here</h3><p>The scanner saves only aggregate counts. Challenge answers and recovery choices reset when you close them. Files, URLs, messages, scores and filenames are excluded. You can reset counts in Scan stats. Saved text reports may include a domain and are yours to manage.</p>
- <h3>Friendship bracelets</h3><p>The collection, quiz reward and pending swap key are stored on this browser. Gift links include your design in the URL fragment. Anyone with a link can read the design. A random swap sends a preset design and optional self-selected country to Cloudflare for matching. The exchange keeps a request identifier and expiring designs. Short-lived network fingerprints limit spam. See the exchange for retention details.</p><h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
+ <h3>Community list</h3><p>For links, we download the same reviewed list for everyone. Matching happens here. Only Suggest a domain sends the displayed hostname and category after confirmation. Pending entries expire after 14 days, rejected entries after 7 and approved entries after 30. Expired records are purged on the next submission. A hashed network identifier limits submissions per hour. Hosting logs and backups may last longer.</p><h3>Friendship bracelets</h3><p>The collection, quiz reward and pending swap key are stored on this browser. Gift links include your design in the URL fragment. Anyone with a link can read the design. A random swap sends a preset design and optional self-selected country to Cloudflare for matching. The exchange keeps a request identifier and expiring designs. Short-lived network fingerprints limit spam. See the exchange for retention details.</p><h3>What travels over the network</h3><p>Your browser requests the site and model files from the host. Hosting and access services may handle request metadata such as IP addresses. Following an external resource opens another site. There are no third-party analytics in this app.</p>` +
         btn('stats', 'Scan stats', 'activity'),
     ]
   if (page === 'method')
     return [
       'How it works',
-      `<h3>Links, DMs, tickets and merch</h3><p>We parse web addresses, compare a short list of domains and look for misleading names, embedded credentials, hidden destinations and suspicious English phrases about sales, private accounts, secrecy and fan access. These are rules. We do not query a reputation database, inspect a live shop or validate barcodes.</p>
+      `<h3>Links, DMs, tickets and merch</h3><p>We parse web addresses, compare a short list of domains and look for misleading names, embedded credentials, hidden destinations and suspicious English phrases about sales, private accounts, secrecy and fan access. We also compare exact hostnames against a moderator-reviewed list on your device. Unlisted sites may still be dangerous. We do not inspect live shops or validate barcodes.</p>
  <h3>Images and videos</h3><p>${external('https://huggingface.co/prithivMLmods/Deepfake-Detection-Exp-02-22-ONNX', 'Deepfake Detection Exp 02-22')} (quantized ViT) checks a 224 × 224 image or five video frames at 10%, 30%, 50%, 70% and 90%. Faces are not isolated. A clear portrait works best.</p>
  <h3>Audio</h3><p>${external('https://github.com/clovaai/aasist', 'AASIST')} checks up to three 4.04-second speech segments at 16 kHz for spoofing patterns. It does not identify a person. Singing, noisy clips and newer synthesis techniques may produce misleading results.</p>
  <h3>Reading the score</h3><p>Scores are the synthetic-class softmax output. Any sample at or above 0.80 prompts review. A maximum over 0.20 but below 0.80 is inconclusive. Other results can still be fake. These experimental cutoffs are not calibrated probabilities.</p><p>We tested model execution, not accuracy on real fan submissions. Both false positives and missed fakes are possible. Verify with independent sources.</p>
@@ -157,7 +171,7 @@ export function pages(page, totals, icon) {
     ]
   return [
     'About Swiftie Check',
-    `<p>Swiftie Check is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Built in Kazakhstan · Public beta 3.0</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
+    `<p>Swiftie Check is a free, independent safety toolkit for Swifties. Check a resale message, a suspicious store or a clip claiming to be from an artist before you act.</p><h3>Protect the artist. Protect the fans. Protect reality.</h3><p>Public beta 4.1</p><p class="fine">This fan project is not affiliated with or endorsed by Taylor Swift, Taylor Nation or any ticket seller. It cannot certify authenticity.</p>` +
       btn('method', 'How it works', 'scan-line') +
       btn('privacy', 'Privacy', 'lock-keyhole') +
       all,

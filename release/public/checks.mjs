@@ -35,7 +35,7 @@ export function parseLink(value) {
     throw err
   return { u, host }
 }
-export function assess(kind, value = '', msg = '') {
+export function assess(kind, value = '', msg = '', reviewed) {
   const signals = [],
     notes = []
   let weight = 0
@@ -58,6 +58,7 @@ export function assess(kind, value = '', msg = '') {
   if (urls.length > 5) throw Error('Check up to five addresses at a time.')
   for (const raw of urls) {
     const { u, host } = parseLink(raw)
+    if (reviewed?.has(host)) add(3, 'Community alert · ' + host + ' is on the reviewed list. Avoid entering payment or login details.')
     const match = known.includes(host)
     const ref =
       host.endsWith('.taylorswift.com') ||
@@ -175,6 +176,9 @@ export function assess(kind, value = '', msg = '') {
   for (const [n, re, reason] of rules) if (re.test(msg)) add(n, reason)
   if (!urls.length && kind === 0) throw Error('Paste the link you want to check.')
   if (!urls.length) notes.push('No web address checked.')
+  if (urls.length && reviewed === null) notes.push('Community list unavailable. Only local rules ran.')
+  if (urls.length && reviewed instanceof Set && !signals.some(s => s.startsWith('Community alert')))
+    notes.push(reviewed.size ? 'No exact community list match. This does not establish safety.' : 'The community list has no active entries yet.')
   const level = weight >= 3 ? 'risk' : weight ? 'warn' : 'neutral'
   const action =
     kind === 6 ? 'Stop the conversation. Check the announcement on the artist’s own site and report impersonation in the app. Never send a code or payment to prove you are a fan.' : kind === 4
@@ -193,6 +197,6 @@ export function assess(kind, value = '', msg = '') {
     notes,
     action,
     limit:
-      'Local rules only. No site was visited. We cannot verify the seller, inventory, page contents or redirects. Message checks look for English phrases, which can also occur in legitimate offers.',
+      'Checked on this device. No site was visited. We cannot verify the seller, inventory, page contents or redirects. Message checks look for English phrases, which can also occur in legitimate offers.',
   }
 }

@@ -1,12 +1,40 @@
-# Swiftie Check · 4.0
+# Swiftie Check · 4.1
 
 [Open Swiftie Check](https://swiftie-check.pages.dev/) · [Make a bracelet](https://swiftie-check.pages.dev/bracelets/) · [Try The 13 test](https://swiftie-check.pages.dev/#quiz) · [Recovery plan](https://swiftie-check.pages.dev/#help) · [Launch kit](docs/LAUNCH.md)
+
+## Watch the 30-second demo
+
+[Play or download the MP4](https://github.com/Muhammad12710/project13-ai-guardian/raw/refs/heads/main/docs/media/swiftie-check.mp4) · [Video file](docs/media/swiftie-check.mp4)
+
+A fictional giveaway asks for a gift card. Listen to a generic synthetic voice (Flite, SLT), see the browser’s actual AASIST result, then try a ticket check, a domain suggestion and a friendship bracelet. The demo uses no recording or imitation of Taylor Swift. The displayed score of 1.000 is a rounded model output for one sample. It cannot identify a speaker or prove fraud.
+
+## Inside Swiftie Check
+
+### Threat dashboard · Private edition
+
+The owner can filter reports and review matches. This screenshot uses fictional entries and sample counts. No private feed data is shown.
+
+![Private dashboard with activity chart and fictional reports](docs/media/dashboard.webp)
+
+### Ticket check · Public scanner
+
+The example combines gift cards, time pressure and a screenshot in place of a transfer.
+
+![Ticket scan explaining three high-risk signs](docs/media/tickets.webp)
+
+### Bracelet studio · Public scanner
+
+![Lover palette with a heart charm, editable letter beads and gift controls](docs/media/bracelets.webp)
+
+## Community domain list
+
+Choose **Report a scam → Suggest a domain** to preview exactly what you will share. Only a hostname and category are sent after confirmation. The owner reviews each suggestion. Approved entries trigger exact-host warnings in Link, DM, Tickets and Merch for 30 days. Ordinary checks download the same list for every user and match on the device. [Review, removal and setup](docs/DOMAINS.md).
 
 ## Friendship bracelets
 
 The [bracelet studio](docs/BRACELETS.md) adds 36 editable beads, twelve album palettes, twenty colors, four charms, country labels, image export, gift links and a local collection. Completing The 13 test unlocks Guardian 13. Random exchanges require the Cloudflare Pages Function and D1 binding described in the setup guide. Visit [the studio](https://swiftie-check.pages.dev/bracelets/) to make a gift or check a pending exchange.
 
-The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm test` to build and test it. Only release/dist and the swap function belong on public hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
+The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm test` to build and test it. Only release/dist and the swap and domain functions belong on public hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
 
 ## Project 13 · Private edition 2.0
 
