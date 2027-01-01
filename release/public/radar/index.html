@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/fan.css" />
     <link rel="stylesheet" href="radar.css" />
+    <script type="module" src="/visits.mjs"></script>
     <script type="module" src="radar.mjs"></script>
   </head>
   <body>
@@ -65,8 +66,9 @@
           <summary>Source health and coverage</summary>
           <div id="feeds"></div>
           <p>
-            Google News searches include indexed social coverage. There is no direct access to private
-            accounts. Empty searches and failed feeds can miss stories. The reader retains up to 450
+            Every ten minutes we check six direct feeds and rotate up to three of eight searches.
+            If Google News is unavailable we try Bing News. The indexes differ. Social results come
+            from public search indexes only. An empty response can still count as a successful read. Empty searches and failed feeds can miss stories. The reader retains up to 450
             recent leads. Similar titles are grouped by word overlap. Repetition does not independently
             verify a story.
           </p>
@@ -91,10 +93,9 @@
       <section id="benchmark">
         <h2>Detector <em>benchmark</em></h2>
         <p>
-          How often did the full-image models flag a generated image? Compare the original files with
-          compressed and resized versions. On the original set ViT missed all 500 generated images at the
-          cutoff. The frequency model caught 186 and flagged 31 real images. Do not use a low score to
-          authenticate a photo.
+          Compare the current photo check with the previous models. Recall measures how many generated
+          images triggered an alert. False alarms measure how often real photos did. Select a different
+          set to see how compression, resizing and new subjects change the results.
         </p>
         <div id="bench">Loading measured results…</div>
         <a
@@ -120,7 +121,7 @@
       </section>
     </main>
     <footer>
-      <div class="wrap">Independent fan project. Unaffiliated with Taylor Swift or her team.</div>
+      <div class="wrap">Independent fan project. Unaffiliated with Taylor Swift or her team. <a href="/#privacy">Privacy</a></div>
     </footer>
   </body>
 </html>

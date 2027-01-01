@@ -1,3 +1,4 @@
+import { health } from './health.mjs'
 const $ = (id) => document.getElementById(id)
 function add(root, tag, text, cls) {
   const el = document.createElement(tag)
@@ -55,7 +56,9 @@ $('notify').onclick = async () => {
   }
   notify = !notify && (await Notification.requestPermission()) === 'granted'
   $('notify').textContent = notify ? 'Stop notifications' : 'Notify on this tab'
-  $('info').textContent = notify ? 'Keep this tab open for notifications.' : 'Tab notifications are off.'
+  $('info').textContent = notify
+    ? 'Keep this tab open for notifications.'
+    : 'Tab notifications are off.'
 }
 function report() {
   const row = data.history.find((x) => x.period === $('period').value)
@@ -77,13 +80,30 @@ function report() {
     add(item, 'span').style.width = (count / row.total) * 100 + '%'
     add(item, 'b', count)
   }
+  if (!row.total)
+    $('topics').textContent =
+      'No matches in these feeds for this period. Scams can still go unreported.'
   $('save').disabled = false
   $('save').onclick = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(
-      new Blob([JSON.stringify({ notice: $('coverage').textContent, ...row }, null, 2)], {
-        type: 'application/json',
-      }),
+      new Blob(
+        [
+          JSON.stringify(
+            {
+              notice: $('coverage').textContent,
+              latestCheck: data.checked,
+              latestSources: data.feeds,
+              ...row,
+            },
+            null,
+            2,
+          ),
+        ],
+        {
+          type: 'application/json',
+        },
+      ),
     )
     a.download = 'Swiftie-Check-' + row.period + '.json'
     a.click()
@@ -99,26 +119,16 @@ async function load() {
     const res = await fetch('/api/radar', { cache: 'no-store', signal: AbortSignal.timeout(15000) })
     if (!res.ok) throw Error()
     data = await res.json()
-    const ok = data.feeds.filter((f) => f.ok).length
-    $('health').textContent =
-      (Date.now() - data.checked > 1800000 ? 'Stale · ' : '') +
-      ok +
-      ' / ' +
-      data.feeds.length +
-      ' feeds reached · Last attempt ' +
-      date(data.checked) +
-      (ok === 0 && data.lastSuccess ? ' · Last successful read ' + date(data.lastSuccess) : '')
+    const current = health(data)
+    $('health').textContent = current.summary + ' · Last run ' + date(data.checked)
+    $('health').classList.toggle('warning', current.warning)
     $('feeds').replaceChildren()
-    for (const f of data.feeds) {
+    for (const f of current.feeds) {
       const el = add($('feeds'), 'div', null, 'line')
       add(el, 'b', f.name)
-      add(
-        el,
-        'span',
-        f.ok
-          ? f.count + ' read'
-          : 'Unavailable · ' + (f.lastSuccess ? date(f.lastSuccess) : 'No successful check'),
-      )
+      const info = add(el, 'div')
+      add(info, 'span', f.source + ' · ' + f.status, f.current ? '' : 'warning')
+      add(info, 'small', f.lastSuccess ? 'Last read ' + date(f.lastSuccess) : 'No successful read yet')
     }
     const selection = $('period').value
     $('period').replaceChildren()
@@ -164,6 +174,7 @@ async function load() {
       } catch {}
     last = newest
   } catch {
+    $('health').classList.add('warning')
     $('health').textContent =
       'Radar unavailable. ' + (data ? 'Showing the last loaded report.' : 'No live data to show.')
   } finally {
@@ -186,6 +197,13 @@ async function benchmark() {
       jpeg: 'JPEG · quality 65',
       small: 'Half resolution',
       external: 'Separate dataset',
+      confirm: 'Additional 400 files',
+      8256: 'Square JPEG · 256 px',
+      8512: 'Square JPEG · 512 px',
+      81024: 'Square JPEG · 1,024 px',
+      t256: 'Separate set · 256 px JPEG',
+      t512: 'Separate set · 512 px JPEG',
+      t1024: 'Separate set · 1,024 px JPEG',
     }))
       add(select, 'option', title).value = id
     const result = add(box, 'div')
@@ -200,7 +218,8 @@ async function benchmark() {
           r.ai +
           ' labeled AI · ' +
           (r.total - r.ai) +
-          ' labeled real. Alert cutoff 80 / 100.',
+          ' labeled real. The live photo check alerts at 90 / 100.' +
+          (r.spectrum ? ' Earlier models used 80 / 100.' : ''),
       )
       const table = add(add(result, 'div', null, 'scroll'), 'table')
       const head = add(add(table, 'thead'), 'tr')
@@ -210,8 +229,10 @@ async function benchmark() {
       for (const [key, label] of [
         ['vision', 'ViT'],
         ['blend', 'Average (retired)'],
-        ['spectrum', 'Frequency'],
+        ['spectrum', 'Frequency (retired)'],
+        ['texture', 'Texture · live'],
       ]) {
+        if (!r[key]) continue
         const tr = add(body, 'tr')
         add(tr, 'td', label)
         for (const k of ['accuracy', 'precision', 'recall', 'f1', 'fpr', 'roc_auc'])
@@ -225,27 +246,36 @@ async function benchmark() {
                 : (r[key][k] * 100).toFixed(1) + '%',
           )
       }
-      const [tn, fp, fn, tp] = r.spectrum.counts
+      const [tn, fp, fn, tp] = r.texture.counts
       add(
         result,
         'p',
-        'At this cutoff the frequency model flagged ' +
+        'The current texture model flagged ' +
           tp +
           ' generated images, missed ' +
           fn +
           ' and flagged ' +
           fp +
-          ' real images. Below 80 counts as no alert. The scanner now reports the two models separately. The test excludes face crops, disagreement labels and metadata.',
+          ' real images. This test excludes face crops and metadata.',
       )
       add(
         result,
         'p',
-        'Offline ONNX test on ' +
-          (select.value === 'external'
+        'Offline comparison on ' +
+          (select.value === 'external' || select.value.startsWith('t')
             ? 'tellif’s semantically similar evaluation set'
             : 'a held-out shard of theminji’s AI vs Real 20k') +
+          (/^[8t]\d/.test(select.value)
+            ? ' after a square crop, resizing and JPEG compression at quality 85'
+            : '') +
           '. Results may differ on fan photos, new generators and in-browser resizing.',
       )
+      if (select.value === 'base')
+        add(
+          result,
+          'p',
+          'In Chromium the same files gave the current model identical counts. The previous frequency model caught 136 generated files and flagged 24 real photos with browser resizing.',
+        )
     }
     select.onchange()
   } catch {

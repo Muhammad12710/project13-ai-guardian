@@ -1,15 +1,6 @@
-import { collect, sources } from '../../monitor/engine.mjs'
-// Fixed public searches only. No arbitrary destinations or media downloads.
+import { collect } from '../../monitor/engine.mjs'
+import { channels, readFeed, readBatch } from './sources.mjs'
 const day = 86400000
-const extra = ['youtube.com', 'reddit.com', 'bsky.app', 'x.com']
-for (const host of extra)
-  sources.push([
-    host,
-    'Indexed · ' + host,
-    'https://news.google.com/rss/search?q=' +
-      encodeURIComponent('site:' + host + ' "Taylor Swift" (scam OR deepfake OR fraud) when:30d') +
-      '&hl=en-US&gl=US&ceid=US:en',
-  ])
 const words = (t) =>
   new Set(
     t
@@ -59,28 +50,17 @@ export function summary(items, start, end) {
   for (const item of rows) counts[item.category] = (counts[item.category] || 0) + 1
   return { start, end, counts, total: rows.length, clusters: cluster(structuredClone(rows)) }
 }
-// Workers support manual redirects. Reject all non-2xx responses without following them.
-async function readFeed([, , url]) {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 16000)
-  try {
-    const res = await fetch(url, {
-      redirect: 'manual',
-      signal: controller.signal,
-      headers: { accept: 'application/rss+xml, application/xml, text/plain, */*' },
-    })
-    if (!res.ok) throw Error('HTTP ' + res.status)
-    const body = await res.text()
-    if (body.length > 1600000) throw Error('Large feed')
-    return body
-  } finally {
-    clearTimeout(timer)
-  }
-}
 export async function refresh(db, read = readFeed, now = Date.now()) {
   const old = await db.prepare('SELECT data FROM radar_state WHERE id=1').first()
   const previous = old ? JSON.parse(old.data) : {}
-  const digest = await collect(previous, read, now)
+  const batch = await readBatch(previous, read, now)
+  const digest = await collect(previous, batch.read, now, channels, (_src, parsed) => parsed)
+  digest.clocks = batch.clocks
+  for (const f of digest.feeds) {
+    const mark = batch.marks.get(f.id)
+    if (mark) Object.assign(f, mark)
+    f.name = channels.find(([id]) => id === f.id)[1]
+  }
   // Strip bidi/control characters before these inputs reach a moderator's terminal.
   for (const r of digest.items) {
     r.url = !!r.url
@@ -107,7 +87,7 @@ export async function refresh(db, read = readFeed, now = Date.now()) {
   const date = new Date(now),
     m = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1),
     w = Math.floor(now / day) * day - ((date.getUTCDay() + 6) % 7) * day
-  if (digest.feeds.some((f) => f.ok))
+  if (digest.feeds.some((f) => f.ok && !f.retained))
     for (const [key, start] of [
       ['week', w],
       ['month', m],
@@ -124,8 +104,13 @@ export async function refresh(db, read = readFeed, now = Date.now()) {
   await db.batch(ops)
   return digest
 }
+// Keep analytics maintenance independent of feed processing and its transaction.
+export function pruneViews(db) {
+  return db.prepare("DELETE FROM page_views WHERE day < date('now','-89 day')").run()
+}
 export default {
-  async scheduled(event, env) {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(pruneViews(env.EXCHANGE))
     await refresh(env.EXCHANGE)
   },
 }

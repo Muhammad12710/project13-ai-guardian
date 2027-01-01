@@ -1,4 +1,4 @@
-# Swiftie Check · 7.0
+# Swiftie Check · 7.1
 
 [Open Swiftie Check](https://swiftie-check.pages.dev/) · [Fan Radar](https://swiftie-check.pages.dev/radar/) · [Make a bracelet](https://swiftie-check.pages.dev/bracelets/) · [Try The 13 test](https://swiftie-check.pages.dev/#quiz) · [Recovery plan](https://swiftie-check.pages.dev/#help) · [Launch kit](docs/LAUNCH.md)
 
@@ -6,7 +6,9 @@ Swiftie Check is an independent fan project. The scanner checks messages, links,
 
 ### How reliable are the image checks?
 
-The browser shows separate whole-image and face-region readings, camera tag presence and embedded Content Credentials when available. In a 1,000-image test the frequency model flagged 186 of 500 generated pictures and 31 of 500 real pictures. At the same cutoff the portrait ViT flagged none. Neither result can certify authenticity. [Read the evaluation](release/bench/README.md) or [compare compression and resizing](https://swiftie-check.pages.dev/radar/#benchmark).
+A new on-device texture check looks at three image regions and a wider view. On 1,000 original files it flagged 327 of 500 generated pictures and 5 of 500 real pictures. The previous frequency model flagged 186 and 31 respectively. On a separate collection it caught 57 of 123 generated pictures and incorrectly flagged 8 of 122 real pictures. A low score cannot establish authenticity. [Read the evaluation](release/bench/README.md) or [compare compression and resizing](https://swiftie-check.pages.dev/radar/#benchmark).
+
+Radar checks six direct feeds and rotates eight public news searches. If Google News is rate-limited it can use Bing News. Each feed shows its last successful read. [Private campaign reports](release/ANALYTICS.md) show where tagged visits landed without collecting scans.
 
 [Optional browser alerts](release/extension/README.md) compare exact hostnames locally. The English site also offers a short payment safety guide in six languages. A perfect score on The 13 test unlocks the Fearless 13 bracelet alongside Guardian 13.
 
@@ -42,7 +44,7 @@ Choose **Report a scam → Suggest a domain** to preview exactly what you will s
 
 The [bracelet studio](docs/BRACELETS.md) adds 36 editable beads, twelve album palettes, twenty colors, four charms, country labels, image export, gift links and a local collection. Completing The 13 test unlocks Guardian 13. Random exchanges require the Cloudflare Pages Function and D1 binding described in the setup guide. Visit [the studio](https://swiftie-check.pages.dev/bracelets/) to make a gift or check a pending exchange.
 
-The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm ci && npm test` to build and test it. Only release/dist and the swap, domain and Radar functions belong on public hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
+The [public release](release/README.md) has seven browser checks, including direct messages, plus a 13-question challenge and a personalized recovery checklist. It has no access to the private monitor. Run `cd release && npm ci && npm test` to build and test it. Only release/dist and the swap, domain, Radar and visit-count functions belong on public hosting. The private edition below runs separately with its own six-mode scanner and feed reader.
 
 ## Project 13 · Private edition 2.0
 

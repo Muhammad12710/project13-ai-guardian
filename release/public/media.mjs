@@ -1,4 +1,4 @@
-import { spectral, faceInput, faceCrop, delta, metadata } from './forensics.mjs'
+import { faceInput, faceCrop, delta, metadata } from './forensics.mjs'
 export const media = {
   1: ['image/jpeg,image/png,image/webp', 'JPG, PNG or WebP', 15],
   2: [
@@ -15,9 +15,12 @@ export function validate(k, file) {
   if (!media[k][0].split(',').includes(file.type))
     throw Error('Unsupported file. Choose ' + media[k][1] + '.')
 }
-function frame(src, w, h) {
+function checkSize(w, h) {
   if (w < 96 || h < 96 || w * h > 45e6)
     throw Error('Use an image or video at least 96 pixels on each side and under 45 megapixels.')
+}
+function frame(src, w, h) {
+  checkSize(w, h)
   const cvs = document.createElement('canvas')
   cvs.width = cvs.height = 224
   const ctx = cvs.getContext('2d')
@@ -66,8 +69,13 @@ export async function prepare(k, file, signal) {
       throw Error('Image could not be read. Try exporting the original as JPEG.')
     }
     try {
-      const arrays = [frame(img, img.width, img.height)],
-        notes = [img.width + ' × ' + img.height + ' px · whole image']
+      checkSize(img.width, img.height)
+      const { imageScore } = await import('./photo.mjs')
+      signal.throwIfAborted()
+      const arrays = [imageScore(img)],
+        notes = [img.width + ' × ' + img.height + ' px · native texture and a wider view']
+      if (Math.min(img.width, img.height) < 512)
+        notes.push('Limited detail. Try a larger original if you have it.')
       const extra = await metadata(file)
       const worker = new Worker('./worker.mjs', { type: 'module' })
       try {
@@ -75,13 +83,16 @@ export async function prepare(k, file, signal) {
         const box = await infer(worker, 'face', faceInput(img), () => {}, signal)
         const crop = box && (await faceCrop(img, box))
         if (crop) {
-          arrays.push(frame(crop, crop.width, crop.height))
-          notes.push('Largest face region · ' + crop.width + ' px')
-          crop.close()
+          try {
+            arrays.push(imageScore(crop))
+            notes.push('Largest face region · ' + crop.width + ' px')
+          } finally {
+            crop.close()
+          }
         } else extra.push('No separate face region large enough to check.')
       } catch {
         signal.throwIfAborted()
-        extra.push('Face detection unavailable. Only the whole image was checked.')
+        extra.push('Face detection unavailable. Photo texture still checked.')
       } finally {
         worker.terminate()
       }
@@ -202,6 +213,10 @@ export async function scanMedia(k, file, change, signal) {
   change('Reading file on this device…')
   const { arrays, notes, extra = [], duration } = await prepare(k, file, signal)
   signal.throwIfAborted()
+  if (k === 1) {
+    const { imageResult } = await import('./photo.mjs')
+    return imageResult(arrays, notes, extra)
+  }
   const bars = [],
     main = [],
     voice = k === 2
@@ -210,24 +225,9 @@ export async function scanMedia(k, file, change, signal) {
     for (let j = 0; j < arrays.length; j++) {
       signal.throwIfAborted()
       change('Analyzing sample ' + (j + 1) + ' of ' + arrays.length + '…')
-      const frequency = k === 1 ? spectral(arrays[j]) : 0
       const score = await infer(worker, voice ? 'voice' : 'vision', arrays[j], change, signal)
-      const label = voice
-        ? 'AASIST · ' + notes[j]
-        : k === 1
-          ? j
-            ? 'Face region'
-            : 'Full image'
-          : 'ViT · ' + notes[j]
-      if (k === 1) {
-        main.push(frequency, score)
-        bars.push([label + ' · frequency', frequency], [label + ' · ViT', score])
-        if (Math.abs(score - frequency) > 0.45)
-          extra.push(label + ' · Models disagree. Treat this result with extra caution.')
-      } else {
-        main.push(score)
-        bars.push([label, score])
-      }
+      main.push(score)
+      bars.push([(voice ? 'AASIST · ' : 'ViT · ') + notes[j], score])
     }
   } finally {
     worker.terminate()
@@ -250,21 +250,16 @@ export async function scanMedia(k, file, change, signal) {
       }
     } else extra.push('Audio not sampled. Use Audio for a separate speech recording.')
   }
-  const max = Math.max(...main),
-    mixed = k === 1 && bars.some((b, i) => i % 2 === 0 && Math.abs(b[1] - bars[i + 1][1]) > 0.45)
+  const max = Math.max(...main)
   const title =
     max >= 0.8
-      ? mixed
-        ? 'High signal · models disagree'
-        : 'High signal · review the source'
-      : mixed
-        ? 'Models disagree'
-        : max <= 0.2
-          ? 'Weak signal · authenticity unknown'
-          : 'Uncertain · verify the source'
+      ? 'High signal · review the source'
+      : max <= 0.2
+        ? 'Weak signal · authenticity unknown'
+        : 'Uncertain · verify the source'
   return {
     bars,
-    level: max >= 0.8 || mixed ? 'warn' : 'neutral',
+    level: max >= 0.8 ? 'warn' : 'neutral',
     title,
     summary:
       bars.find(([, v]) => v === max)[0] +
@@ -275,15 +270,13 @@ export async function scanMedia(k, file, change, signal) {
         ? 'The score reached the experimental alert threshold of 80.'
         : 'Below the alert threshold of 80. A fake can still pass this check.'),
     signals: bars.map(([label, v]) => label + ' · ' + v.toFixed(3)),
-    notes: [...(k === 1 ? notes : []), ...extra],
+    notes: extra,
     action:
       'Compare the original post with a verified source before sharing or paying. Never accuse someone based on this score.',
     limit:
       (voice
         ? 'AASIST checks speech patterns, not speaker identity. Noise, singing and compression affect results.'
-        : k === 3
-          ? 'Video uses sampled ViT frames. Changes are descriptive. No continuous tracking or lip-sync verification.'
-          : 'The two models are scored separately. Many generated images pass both checks. Face regions are experimental. Metadata can be absent or edited.') +
+        : 'Video uses sampled ViT frames. Changes are descriptive. No continuous tracking or lip-sync verification.') +
       ' Model scores are not probabilities. Both false alarms and missed edits are possible.',
   }
 }

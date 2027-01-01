@@ -1,13 +1,14 @@
 {
   "name": "swiftie-check",
   "private": true,
-  "version": "7.0.0",
+  "version": "7.1.0",
   "type": "module",
   "scripts": {
     "radar": "node radar/review.mjs",
     "review": "node review.mjs",
     "build": "node build.mjs",
-    "test": "node build.mjs && node tests/rules.mjs && node tests/models.mjs && node tests/fans.mjs && node tests/bracelets.mjs && node tests/exchange.mjs && node tests/domains.mjs && node tests/radar.mjs && node tests/extension.mjs"
+    "test": "node build.mjs && node tests/rules.mjs && node tests/models.mjs && node tests/fans.mjs && node tests/bracelets.mjs && node tests/exchange.mjs && node tests/domains.mjs && node tests/radar.mjs && node tests/extension.mjs && node tests/visits.mjs && node tests/photo.mjs",
+    "stats": "node traffic/report.mjs"
   },
   "dependencies": {
     "@contentauth/c2pa-web": "^0.17.5",

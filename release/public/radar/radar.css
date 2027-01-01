@@ -204,3 +204,16 @@ tbody tr:last-child {
     font-size: 19px;
   }
 }
+#feeds .line > div {
+  text-align: right;
+  margin-left: auto;
+}
+#feeds small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+#health.warning, #feeds .warning {
+  color: #a02a1a;
+  font-weight: 600;
+}

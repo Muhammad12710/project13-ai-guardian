@@ -1,3 +1,4 @@
+import { setupPrivacy } from './attribution.mjs'
 import { loadList, setupReport } from './domains.mjs'
 import { labels, examples, assess } from './checks.mjs'
 import { media, validate, scanMedia } from './media.mjs'
@@ -45,7 +46,8 @@ function record(level) {
 $('.modes').innerHTML = labels
   .map((_, index) => [0, 6, 4, 5, 1, 2, 3][index])
   .map(
-    (i) => '<button aria-pressed="false" data-k="' + i + '">' + icon(types[i]) + labels[i] + '</button>',
+    (i) =>
+      '<button aria-pressed="false" data-k="' + i + '">' + icon(types[i]) + labels[i] + '</button>',
   )
   .join('')
 function clearResult() {
@@ -108,13 +110,15 @@ function render() {
       ? '<p class="hint">' +
         [
           '',
-          'Use a clear portrait.',
+          'Use the original photo if possible. Cropping and resaving can change the result.',
           'Use 4.1–180 seconds of clear speech without music.',
           'Use a 0.5–600 second clip. 5–13 frames. Audio for supported clips of 4.1–60s up to 15 MB.',
         ][k] +
         ' First scan downloads about ' +
-        (k === 2 ? '13' : '112') +
-        ' MB for local analysis.</p>'
+        (k === 1 ? '12' : k === 2 ? '13' : '112') +
+        ' MB for local analysis.' +
+        (k === 1 ? ' Embedded credentials may need another 9 MB.' : '') +
+        '</p>'
       : '') +
     '<div class="meta"><span>' +
     icon('lock-keyhole') +
@@ -298,6 +302,7 @@ function showPage(page) {
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
   $('#close').focus({ preventScroll: true })
+  if (page === 'privacy') setupPrivacy($('#visit-toggle'))
   if (page === 'domains') setupReport($('#content'))
   activateFanPage(page, $('#content'))
   if (page === 'stats' && $('#erase'))
@@ -357,7 +362,7 @@ window.addEventListener('scroll', highlight, { passive: true })
 render()
 highlight()
 function openSharedPage() {
-  if (['#quiz', '#help', '#report', '#domains'].includes(location.hash)) {
+  if (['#quiz', '#help', '#report', '#domains', '#privacy'].includes(location.hash)) {
     const page = location.hash.slice(1)
     history.replaceState(null, '', location.pathname)
     showPage(page)

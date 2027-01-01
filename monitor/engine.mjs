@@ -144,9 +144,9 @@ export function parseFeed(source, body, now) {
   }
   return { count: items.length, rows }
 }
-export async function collect(previous = {}, read = readFeed, now = Date.now()) {
+export async function collect(previous = {}, read = readFeed, now = Date.now(), list = sources, parse = parseFeed) {
   const results = await Promise.all(
-    sources.map(async (src) => {
+    list.map(async (src) => {
       const [id, name] = src
       try {
         const xml = await read(src)
@@ -166,7 +166,7 @@ export async function collect(previous = {}, read = readFeed, now = Date.now()) 
             retained: true,
           }
         }
-        const { count, rows } = parseFeed(src, xml, now)
+        const { count, rows } = parse(src, xml, now)
         return { id, name, count, rows, ok: true, lastSuccess: now }
       } catch (e) {
         const old = previous.feeds?.find((x) => x.id === id)

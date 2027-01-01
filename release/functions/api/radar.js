@@ -23,12 +23,21 @@ export async function onRequest({ request, env }) {
     return reply({
       checked: row.stamp,
       lastSuccess: row.success,
-      feeds: JSON.parse(row.feeds).map(({ name, ok, lastSuccess, count }) => ({
-        name,
-        ok,
-        lastSuccess,
-        count,
-      })),
+      feeds: JSON.parse(row.feeds).map(
+        ({ name, ok, lastSuccess, count, provider, attempt, retained }) => ({
+          name,
+          ok,
+          lastSuccess,
+          provider: ['bing', 'google', 'direct'].includes(provider)
+            ? provider
+            : name.startsWith('News') || name.startsWith('Indexed')
+              ? 'google'
+              : 'direct',
+          attempt: attempt || lastSuccess || null,
+          retained: !!retained,
+          count,
+        }),
+      ),
       history: !row.success
         ? []
         : history.results.map((r) => ({ period: r.period, ...JSON.parse(r.data) })),

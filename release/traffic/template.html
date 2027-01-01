@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Traffic · Swiftie Check</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 980px;
+        margin: auto;
+        padding: 4vw 5vw 70px;
+        background: #f7f5ed;
+        color: #24211d;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header,
+      aside,
+      .range {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      header {
+        font-size: 14px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid;
+      }
+      em {
+        color: #ba3221;
+      }
+      h1,
+      h2,
+      b {
+        font:
+          normal clamp(48px, 8vw, 88px)/1 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+        margin: 0.6em 0 0.3em;
+      }
+      h2 {
+        font-size: clamp(28px, 4vw, 39px);
+        margin-top: 1.3em;
+      }
+      h2 small {
+        font: 14px system-ui;
+        letter-spacing: 0;
+        color: #666;
+      }
+      aside {
+        margin: 28px 0 14px;
+      }
+      aside div {
+        flex: 1;
+        text-transform: capitalize;
+        min-width: 72px;
+      }
+      b {
+        display: block;
+        font-size: clamp(32px, 5vw, 55px);
+        margin-top: 0.15em;
+      }
+      p,
+      .range,
+      footer {
+        color: #625f54;
+        font-size: 14px;
+      }
+      ol {
+        height: 142px;
+        list-style: none;
+        display: flex;
+        gap: 1%;
+        border-bottom: 1px solid;
+        padding: 0;
+        margin: 23px 0 6px;
+        background: repeating-linear-gradient(0deg, transparent 0 34px, #dedbd1 34px 35px);
+      }
+      li {
+        display: flex;
+        align-items: end;
+        flex: 1;
+      }
+      li span {
+        background: #c23727;
+        width: 100%;
+      }
+      li:hover span {
+        background: #28241e;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 13px 12px 13px 0;
+        text-align: right;
+        border-bottom: 1px solid #cfcbbf;
+      }
+      th:nth-child(-n + 2),
+      td:nth-child(-n + 2) {
+        text-align: left;
+      }
+      th {
+        font-size: 13px;
+      }
+      form {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      label {
+        flex: 1;
+        font-size: 13px;
+      }
+      select,
+      input,
+      button {
+        border: 1px solid;
+        border-radius: 6px;
+        color: inherit;
+        padding: 12px;
+        background: #fffdf7;
+        font: inherit;
+      }
+      select,
+      input {
+        width: 100%;
+        font-size: 16px;
+        margin-top: 6px;
+      }
+      select {
+        min-width: 132px;
+      }
+      input {
+        font-size: 14px;
+        min-width: 0;
+      }
+      button {
+        background: #25231f;
+        color: white;
+        cursor: pointer;
+      }
+      footer {
+        border-top: 1px solid;
+        margin-top: 48px;
+        padding-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Swiftie <em>Check</em></strong
+      ><span>Private report &nbsp; / &nbsp; {{date}} UTC</span>
+    </header>
+    <h1>Page <em>views.</em></h1>
+    <p>Each visible page load counts once. The current UTC day is still in progress.</p>
+    <aside>
+      <div>Today<b>{{today}}</b></div>
+      <div>7 days<b>{{week}}</b></div>
+      <div>30 days<b>{{month}}</b></div>
+    </aside>
+    <ol aria-label="Daily views for the last 30 days">
+      {{chart}}
+    </ol>
+    <div class="range"><span>{{start}}</span><span>{{date}}</span></div>
+    <h2>By page <small> / 30 days</small></h2>
+    <aside>{{pages}}</aside>
+    <h2>Campaigns</h2>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Campaign</th>
+            <th>Today</th>
+            <th>7 days</th>
+            <th>30 days</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{table}}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Untagged views include internal navigation. Repeat visits and bots can affect totals. Owner tests
+      are excluded.
+    </p>
+    <h2>Make a campaign link</h2>
+    <form>
+      <label
+        >Destination<select id="page">
+          <option value="/">Scanner</option>
+          <option value="/radar/">Radar</option>
+          <option value="/bracelets/">Bracelets</option>
+          <option value="/#quiz">Quiz</option>
+        </select></label
+      >
+      <label
+        >Source<select id="src">
+          {{sources}}
+        </select></label
+      >
+      <label
+        >Campaign<select id="campaign">
+          {{campaigns}}
+        </select></label
+      >
+      <input id="link" readonly aria-label="Tagged promotion URL" />
+      <button type="button">Copy link</button>
+    </form>
+    <footer>
+      Offline snapshot. Run <code>npm run stats</code> in the release folder to refresh. Keep this file
+      private.
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s)
+      function update() {
+        const url = new URL($('#page').value, 'https://swiftie-check.pages.dev')
+        url.searchParams.set('utm_source', $('#src').value)
+        url.searchParams.set('utm_campaign', $('#campaign').value)
+        $('#link').value = url.href
+        $('button').textContent = 'Copy link'
+      }
+      $('form').onchange = update
+      $('button').onclick = async () => {
+        $('#link').select()
+        try {
+          await navigator.clipboard.writeText($('#link').value)
+          $('button').textContent = 'Copied'
+        } catch {
+          $('button').textContent = 'Link selected · copy manually'
+        }
+      }
+      update()
+    </script>
+  </body>
+</html>
